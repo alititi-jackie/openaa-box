@@ -1,6 +1,6 @@
 # ToolKu
 
-Multilingual everyday tools at https://toolku.com.
+Multilingual everyday tools at https://toolku.openaa.com.
 
 Based on [OmniTools](https://github.com/iib0011/omni-tools), MIT licensed.
 Upstream revision: `3bbca2fdc076d972ff21144e58dd6ef0480655f0`. Original copyright retained in LICENSE.

@@ -146,8 +146,8 @@ await writeFile(
 );
 await writeFile('dist/.nojekyll', '');
 const urls = [
-  'https://toolku.com/',
-  ...[...routes.keys()].map((path) => `https://toolku.com/${path}/`)
+  'https://toolku.openaa.com/',
+  ...[...routes.keys()].map((path) => `https://toolku.openaa.com/${path}/`)
 ];
 await writeFile(
   'dist/sitemap.xml',

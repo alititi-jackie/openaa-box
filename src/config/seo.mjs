@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://toolku.com';
+export const SITE_URL = 'https://toolku.openaa.com';
 export const HOME_TITLE = 'ToolKu — Free Everyday Tools';
 export const HOME_DESCRIPTION =
   'Free online tools for images, PDFs, video, audio, text, dates and everyday calculations. Available in multiple languages.';
