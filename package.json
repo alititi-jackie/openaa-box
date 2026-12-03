@@ -1,6 +1,6 @@
 {
-  "name": "toolku",
-  "description": "ToolKu: free multilingual tools for everyday tasks, images, PDFs, text and calculations.",
+  "name": "openaa-tool",
+  "description": "OpenAA Tool: free multilingual tools for everyday tasks, images, PDFs, text and calculations.",
   "version": "0.6.0",
   "private": true,
   "author": {
@@ -136,5 +136,5 @@
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json}": "prettier --write"
   },
-  "homepage": "https://toolku.openaa.com"
+  "homepage": "https://tool.openaa.com"
 }

@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "ToolKu",
+    "brand": "OpenAA Tool",
     "description": "Gratis hulpmiddelen voor afbeeldingen, PDF’s, video, audio, tekst en dagelijkse berekeningen. Direct in je browser.",
     "examples": {
       "calculateNumberSum": "Bereken de getallensom",

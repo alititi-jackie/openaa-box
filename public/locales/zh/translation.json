@@ -85,7 +85,7 @@
     }
   },
   "hero": {
-    "brand": "ToolKu",
+    "brand": "OpenAA Tool",
     "description": "免费的图片、PDF、音视频、文本处理与日常计算工具，打开浏览器即可使用。",
     "examples": {
       "calculateNumberSum": "计算数字和",

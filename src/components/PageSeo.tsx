@@ -45,24 +45,24 @@ export default function PageSeo() {
   });
   return (
     <Helmet defer={false}>
-      <title>{found ? seo.title : 'Page not found - ToolKu'}</title>
+      <title>{found ? seo.title : 'Page not found - OpenAA Tool'}</title>
       <meta
         name="description"
         content={
           found
             ? seo.description
-            : 'The requested ToolKu page could not be found.'
+            : 'The requested OpenAA Tool page could not be found.'
         }
       />
       <meta name="robots" content={found ? 'index,follow' : 'noindex,follow'} />
       {found && <link rel="canonical" href={seo.url} />}
       {found && <meta property="og:type" content="website" />}
-      {found && <meta property="og:site_name" content="ToolKu" />}
+      {found && <meta property="og:site_name" content="OpenAA Tool" />}
       {found && <meta property="og:title" content={seo.title} />}
       {found && <meta property="og:description" content={seo.description} />}
       {found && <meta property="og:url" content={seo.url} />}
       {found && <meta property="og:image" content={seo.image} />}
-      {found && <meta property="og:image:alt" content="ToolKu" />}
+      {found && <meta property="og:image:alt" content="OpenAA Tool" />}
       {found && <meta name="twitter:card" content="summary" />}
       {found && <meta name="twitter:title" content={seo.title} />}
       {found && <meta name="twitter:description" content={seo.description} />}

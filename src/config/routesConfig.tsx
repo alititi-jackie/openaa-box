@@ -15,7 +15,7 @@ const routes: RouteObject[] = [
   },
   {
     path: '*',
-    element: <main style={{ padding: 40, textAlign: 'center' }}><h1>404</h1><p>Page not found</p><Link to="/">ToolKu · Home / 首页</Link></main>
+    element: <main style={{ padding: 40, textAlign: 'center' }}><h1>404</h1><p>Page not found</p><Link to="/">OpenAA Tool · Home / 首页</Link></main>
   }
 ];
 

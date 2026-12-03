@@ -32,7 +32,7 @@ export default function ToolTextResult({
       });
   };
   const handleDownload = () => {
-    const filename = `output-toolku.${extension}`;
+    const filename = `output-openaa-tool.${extension}`;
 
     const mimeType = mime.getType(extension) || 'text/plain';
 

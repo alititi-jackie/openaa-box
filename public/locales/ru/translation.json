@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "ToolKu",
+    "brand": "OpenAA Tool",
     "description": "Бесплатные инструменты для изображений, PDF, видео, аудио, текста и повседневных расчётов прямо в браузере.",
     "examples": {
       "calculateNumberSum": "Вычислить сумму чисел",

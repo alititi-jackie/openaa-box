@@ -93,7 +93,7 @@
     }
   },
   "hero": {
-    "brand": "ToolKu",
+    "brand": "OpenAA Tool",
     "description": "Free tools for images, PDFs, video, audio, text and everyday calculations. Choose a tool and get started in your browser.",
     "examples": {
       "calculateNumberSum": "Calculate number sum",
