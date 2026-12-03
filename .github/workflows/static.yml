@@ -1,4 +1,4 @@
-name: Build and deploy ToolKu to Pages
+name: Build and deploy OpenAA Tool to Pages
 on:
   push:
     branches: [main]
@@ -49,7 +49,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request
-          base = 'https://toolku.openaa.com'
+          base = 'https://tool.openaa.com'
           for attempt in range(12):
               try:
                   with urllib.request.urlopen(base + '/release.json?rev=' + os.environ['EXPECTED_SHA'], timeout=20) as response:
