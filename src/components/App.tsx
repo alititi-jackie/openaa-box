@@ -1,6 +1,7 @@
 import { BrowserRouter, useRoutes } from 'react-router-dom';
 import routesConfig from '../config/routesConfig';
 import Navbar from './Navbar';
+import SiteNavProgress from './SiteNavProgress';
 import Footer from './Footer';
 import PageSeo from './PageSeo';
 import { Suspense, useState, useEffect } from 'react';
@@ -62,6 +63,7 @@ function App() {
           <CustomSnackBarProvider>
             <UserTypeFilterProvider>
               <BrowserRouter>
+                <SiteNavProgress />
                 <Box
                   sx={{
                     minHeight: '100vh',
