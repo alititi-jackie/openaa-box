@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://tool.openaa.com';
+export const SITE_URL = 'https://box.openaa.com';
 export const HOME_TITLE = 'OpenAA Tool — Free Everyday Tools';
 export const HOME_DESCRIPTION =
   'Free online tools for images, PDFs, video, audio, text, dates and everyday calculations. Available in multiple languages.';
