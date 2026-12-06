@@ -146,8 +146,8 @@ await writeFile(
 );
 await writeFile('dist/.nojekyll', '');
 const urls = [
-  'https://tool.openaa.com/',
-  ...[...routes.keys()].map((path) => `https://tool.openaa.com/${path}/`)
+  'https://box.openaa.com/',
+  ...[...routes.keys()].map((path) => `https://box.openaa.com/${path}/`)
 ];
 await writeFile(
   'dist/sitemap.xml',
