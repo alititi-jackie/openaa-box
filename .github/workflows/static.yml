@@ -89,7 +89,7 @@ jobs:
           else:
               raise SystemExit('Production revision not updated')
 
-          paths = ['/', '/image-generic/resize/', '/pdf/split-pdf/', '/favicon.svg',
+          paths = ['/', '/image-generic/resize/', '/pdf/split-pdf/', '/favicon.ico',
                    '/locales/zh/translation.json', '/sitemap.xml']
           for path in paths:
               get_with_retry(base + path)
