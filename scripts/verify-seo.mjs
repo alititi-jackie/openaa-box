@@ -12,7 +12,7 @@ for (const url of urls) {
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, `${path}: duplicate canonical`);
   assert(html.includes(`rel="canonical" href="${url}"`), `${path}: incorrect canonical`);
   const title = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1];
-  assert(title?.includes('OpenAA Tool'), `${path}: title missing OpenAA Tool`);
+  assert(title?.includes('OpenAA Box'), `${path}: title missing OpenAA Box`);
   const description = html.match(/name="description" content="([^"]+)"/)?.[1];
   assert(description && description.length > 10, `${path}: missing description`);
   descriptions.add(description);
