@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "OpenAA Tool",
+    "brand": "OpenAA Box",
     "description": "Des outils gratuits pour les images, PDF, vidéos, fichiers audio, textes et calculs du quotidien, directement dans votre navigateur.",
     "examples": {
       "calculateNumberSum": "Calculer la somme des nombres",
