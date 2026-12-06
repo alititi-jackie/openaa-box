@@ -31,7 +31,7 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
       <Toolbar sx={{ width: '100%', maxWidth: 1440, mx: 'auto', justifyContent: 'space-between', gap: 1 }}>
         <Stack component={Link} to="/" direction="row" spacing={1} alignItems="center" sx={{ textDecoration: 'none', color: 'text.primary', flexShrink: 0 }}>
           <img src="/favicon/apple-touch-icon.png" width="36" height="36" alt="" style={{ borderRadius: 10 }} />
-          <Typography component="span" sx={{ fontSize: { xs: 23, sm: 28 }, fontWeight: 700 }}>OpenAA Tool</Typography>
+          <Typography component="span" sx={{ fontSize: { xs: 23, sm: 28 }, fontWeight: 700 }}>OpenAA Box</Typography>
         </Stack>
         <Stack direction="row" alignItems="center" spacing={0.5} sx={{ flexShrink: 0 }}>
           <IconButton
