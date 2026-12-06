@@ -78,7 +78,7 @@
     }
   },
   "hero": {
-    "brand": "OpenAA Tool",
+    "brand": "OpenAA Box",
     "description": "Безкоштовні інструменти для зображень, PDF, відео, аудіо, тексту та повсякденних обчислень просто у браузері.",
     "examples": {
       "calculateNumberSum": "Обчислити суму чисел",
