@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "OpenAA Tool",
+    "brand": "OpenAA Box",
     "description": "Kostenlose Werkzeuge für Bilder, PDFs, Video, Audio, Text und alltägliche Berechnungen – direkt im Browser.",
     "examples": {
       "calculateNumberSum": "Zahlensumme berechnen",
