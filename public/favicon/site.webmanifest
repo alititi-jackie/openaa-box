@@ -1,5 +1,5 @@
 {
-  "name": "OpenAA Box工具库",
+  "name": "OpenAA Box",
   "short_name": "OpenAA Box",
   "icons": [
     {
@@ -15,7 +15,7 @@
       "purpose": "any"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#111111",
+  "background_color": "#111111",
   "display": "standalone"
 }
