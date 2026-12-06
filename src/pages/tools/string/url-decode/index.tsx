@@ -14,8 +14,8 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     title: 'Decode an actual URL',
     description:
       'This example decodes a URL-encoded string back to its readable URL form.',
-    sampleText: 'https%3A%2F%2Ftool.openaa.com%2F',
-    sampleResult: 'https://tool.openaa.com/',
+    sampleText: 'https%3A%2F%2Fbox.openaa.com%2F',
+    sampleResult: 'https://box.openaa.com/',
     sampleOptions: initialValues
   },
   {
