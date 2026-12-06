@@ -1,6 +1,6 @@
 {
-  "name": "openaa-tool",
-  "description": "OpenAA Tool: free multilingual tools for everyday tasks, images, PDFs, text and calculations.",
+  "name": "openaa-box",
+  "description": "OpenAA Box: free multilingual tools for everyday tasks, images, PDFs, text and calculations.",
   "version": "0.6.0",
   "private": true,
   "author": {
