@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "オムニツール",
+    "brand": "OpenAA Box",
     "description": "画像、PDF、動画、音声、テキストの編集や日常の計算に使える無料ツール。ブラウザですぐに使えます。",
     "examples": {
       "calculateNumberSum": "数値の合計を計算する",
