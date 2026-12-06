@@ -48,22 +48,50 @@ jobs:
           EXPECTED_SHA: ${{ github.sha }}
         run: |
           python3 - <<'PY'
-          import json, os, time, urllib.request
+          import json, os, time, urllib.request, urllib.error
+
           base = 'https://box.openaa.com'
+          expected = os.environ['EXPECTED_SHA']
+
+          def get_with_retry(url, attempts=8, delay=5):
+              last_error = None
+              for attempt in range(attempts):
+                  try:
+                      with urllib.request.urlopen(url, timeout=30) as response:
+                          body = response.read()
+                          if response.status != 200:
+                              raise RuntimeError(f'HTTP {response.status}: {url}')
+                          if not body:
+                              raise RuntimeError(f'Empty response: {url}')
+                          return body
+                  except (urllib.error.URLError, TimeoutError, RuntimeError) as error:
+                      last_error = error
+                      print(f'Attempt {attempt + 1}/{attempts} failed for {url}: {error}')
+                      if attempt + 1 < attempts:
+                          time.sleep(delay)
+              raise SystemExit(f'Health check failed after {attempts} attempts: {url}: {last_error}')
+
+          release = None
           for attempt in range(12):
               try:
-                  with urllib.request.urlopen(base + '/release.json?rev=' + os.environ['EXPECTED_SHA'], timeout=20) as response:
-                      release = json.load(response)
-                  if release['commit'] == os.environ['EXPECTED_SHA']:
+                  release = json.loads(get_with_retry(
+                      base + '/release.json?rev=' + expected,
+                      attempts=2,
+                      delay=5
+                  ))
+                  if release.get('commit') == expected:
                       break
-              except Exception as error:
+                  print(f"Waiting for expected revision; got {release.get('commit')}")
+              except SystemExit as error:
                   print(error)
-              time.sleep(10)
+              if attempt < 11:
+                  time.sleep(10)
           else:
               raise SystemExit('Production revision not updated')
-          for path in ['/', '/image-generic/resize/', '/pdf/split-pdf/', '/favicon.svg', '/locales/zh/translation.json', '/sitemap.xml']:
-              with urllib.request.urlopen(base + path, timeout=30) as response:
-                  assert response.status == 200, path
-                  assert response.read(), path
+
+          paths = ['/', '/image-generic/resize/', '/pdf/split-pdf/', '/favicon.svg',
+                   '/locales/zh/translation.json', '/sitemap.xml']
+          for path in paths:
+              get_with_retry(base + path)
               print('OK', path)
           PY
