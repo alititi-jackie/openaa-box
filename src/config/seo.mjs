@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://box.openaa.com';
-export const HOME_TITLE = 'OpenAA Tool — Free Everyday Tools';
+export const HOME_TITLE = 'OpenAA Box — Free Online Tools';
 export const HOME_DESCRIPTION =
   'Free online tools for images, PDFs, video, audio, text, dates and everyday calculations. Available in multiple languages.';
 
@@ -15,7 +15,7 @@ export function createSeo({
   const normalizedPath =
     path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}/`;
   const url = SITE_URL + normalizedPath;
-  const title = kind === 'home' ? HOME_TITLE : `${name} - OpenAA Tool`;
+  const title = kind === 'home' ? HOME_TITLE : `${name} - OpenAA Box`;
   const summary = description.replace(/\s+/g, ' ').trim();
   const image = `${SITE_URL}/favicon/android-chrome-512x512.png`;
   const graph = [
@@ -27,7 +27,7 @@ export function createSeo({
             ? 'CollectionPage'
             : 'WebApplication',
       '@id': `${url}#${kind}`,
-      name: kind === 'home' ? 'OpenAA Tool' : name,
+      name: kind === 'home' ? 'OpenAA Box' : name,
       url,
       description: summary,
       inLanguage: language,
@@ -42,7 +42,7 @@ export function createSeo({
   ];
   if (kind !== 'home') {
     const items = [
-      { '@type': 'ListItem', position: 1, name: 'OpenAA Tool', item: `${SITE_URL}/` }
+      { '@type': 'ListItem', position: 1, name: 'OpenAA Box', item: `${SITE_URL}/` }
     ];
     if (category)
       items.push({
