@@ -81,7 +81,7 @@
     }
   },
   "hero": {
-    "brand": "OpenAA Tool",
+    "brand": "OpenAA Box",
     "description": "Ferramentas gratuitas para imagens, PDF, vídeo, áudio, texto e cálculos do dia a dia, diretamente no navegador.",
     "examples": {
       "calculateNumberSum": "Calcular soma numérica",
