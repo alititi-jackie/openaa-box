@@ -103,22 +103,22 @@ function renderHead(seo, noindex = false) {
       property ? 'property' : 'name'
     }="${key}" content="${escape(value)}" />`;
   if (noindex)
-    return `<title ${marker}>Page not found - OpenAA Tool</title>${meta(
+    return `<title ${marker}>Page not found - OpenAA Box</title>${meta(
       'robots',
       'noindex,follow'
-    )}${meta('description', 'The requested OpenAA Tool page could not be found.')}`;
+    )}${meta('description', 'The requested OpenAA Box page could not be found.')}`;
   return [
     `<title ${marker}>${escape(seo.title)}</title>`,
     meta('description', seo.description),
     meta('robots', 'index,follow'),
     `<link ${marker} rel="canonical" href="${escape(seo.url)}" />`,
     meta('og:type', 'website', true),
-    meta('og:site_name', 'OpenAA Tool', true),
+    meta('og:site_name', 'OpenAA Box', true),
     meta('og:title', seo.title, true),
     meta('og:description', seo.description, true),
     meta('og:url', seo.url, true),
     meta('og:image', seo.image, true),
-    meta('og:image:alt', 'OpenAA Tool', true),
+    meta('og:image:alt', 'OpenAA Box', true),
     meta('twitter:card', 'summary'),
     meta('twitter:title', seo.title),
     meta('twitter:description', seo.description),
@@ -158,7 +158,7 @@ await writeFile(
 await writeFile(
   'dist/release.json',
   JSON.stringify({
-    brand: 'OpenAA Tool',
+    brand: 'OpenAA Box',
     commit: process.env.GITHUB_SHA || 'local',
     tools: routes.size - categories.size
   })
@@ -166,5 +166,5 @@ await writeFile(
 console.log(
   `Generated ${routes.size - categories.size} tool routes and ${
     categories.size
-  } category routes with OpenAA Tool SEO.`
+  } category routes with OpenAA Box SEO.`
 );
