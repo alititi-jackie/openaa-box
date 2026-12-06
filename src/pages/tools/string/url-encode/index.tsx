@@ -20,8 +20,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     title: 'Encode an actual URL',
     description:
       'This example URL-encodes a string that also happens to be a valid web link. Special characters in this example are a colon, slash, question mark and equals sign.',
-    sampleText: 'https://tool.openaa.com/',
-    sampleResult: 'https%3A%2F%2Ftool.openaa.com%2F',
+    sampleText: 'https://box.openaa.com/',
+    sampleResult: 'https%3A%2F%2Fbox.openaa.com%2F',
     sampleOptions: initialValues
   },
   {
