@@ -23,7 +23,7 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
   const [languageAnchor,setLanguageAnchor] = useState<HTMLElement|null>(null);
   const share = async () => { const url=window.location.href; if(navigator.share){try{await navigator.share({title:document.title,url});return;}catch(e){if(e instanceof Error && e.name==='AbortError')return;}} try{await navigator.clipboard.writeText(url);}catch{window.prompt('URL',url);} };
   return (
-    <AppBar position="static" color="transparent" elevation={0}>
+    <AppBar position="sticky" color="transparent" elevation={0} sx={{ top: 0, flexShrink: 0, bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
       <Toolbar sx={{ width: '100%', maxWidth: 1440, mx: 'auto', justifyContent: 'space-between', gap: 1 }}>
         <Stack component={Link} to="/" direction="row" spacing={1} alignItems="center" sx={{ textDecoration: 'none', color: 'text.primary', flexShrink: 0 }}>
           <img src="/openaa-logo.png" width="32" height="32" alt="OpenAA" style={{ borderRadius: '50%' }} />
