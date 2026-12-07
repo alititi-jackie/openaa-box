@@ -1,7 +1,8 @@
-import { AppBar, Toolbar, Stack, Select, Menu, MenuItem, IconButton, Typography } from '@mui/material';
+import { AppBar, Toolbar, Stack, Menu, MenuItem, IconButton, Typography } from '@mui/material';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import GridViewIcon from '@mui/icons-material/GridView';
+import LanguageIcon from '@mui/icons-material/Language';
+import sites from '../../config/openaa-sites.json';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
@@ -13,28 +14,29 @@ const languages = [
   ['nl', 'Nederlands'], ['ru', 'Русский'], ['uk', 'Українська']
 ];
 
-const familySites = [
-  ['OpenAA', 'https://openaa.com/'],
-  ['Go导航', 'https://go.openaa.com/'],
-  ['EN英语', 'https://en.openaa.com/'],
-  ['DMV题库', 'https://dmv.openaa.com/'],
-  ['Tools工具', 'https://tools.openaa.com/'],
-  ['Number手机靓号', 'https://number.openaa.com/']
-] as const;
+
 
 export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMode: () => void }) {
   const { i18n } = useTranslation();
   const [sitesAnchor, setSitesAnchor] = useState<null | HTMLElement>(null);
   const sitesOpen = Boolean(sitesAnchor);
+  const [languageAnchor,setLanguageAnchor] = useState<HTMLElement|null>(null);
+  const share = async () => { const url=window.location.href; if(navigator.share){try{await navigator.share({title:document.title,url});return;}catch(e){if(e instanceof Error && e.name==='AbortError')return;}} try{await navigator.clipboard.writeText(url);}catch{window.prompt('URL',url);} };
   return (
     <AppBar position="static" color="transparent" elevation={0}>
       <Toolbar sx={{ width: '100%', maxWidth: 1440, mx: 'auto', justifyContent: 'space-between', gap: 1 }}>
         <Stack component={Link} to="/" direction="row" spacing={1} alignItems="center" sx={{ textDecoration: 'none', color: 'text.primary', flexShrink: 0 }}>
-          <img src="/openaa-logo.png" width="36" height="36" alt="OpenAA" style={{ borderRadius: '50%' }} />
-          <Typography component="span" sx={{ fontSize: { xs: 23, sm: 28 }, fontWeight: 700 }}>OpenAA Box</Typography>
+          <img src="/openaa-logo.png" width="32" height="32" alt="OpenAA" style={{ borderRadius: '50%' }} />
+          <Typography component="span" sx={{ fontSize: { xs: 16, sm: 19 }, fontWeight: 700 }}>OpenAA Box</Typography>
         </Stack>
-        <Stack direction="row" alignItems="center" spacing={0.5} sx={{ flexShrink: 0 }}>
+        <Stack direction="row" alignItems="center" spacing={0.25} sx={{ flexShrink: 0 }}>
+          <IconButton className="oa-icon" onClick={e=>setLanguageAnchor(e.currentTarget)} aria-label="Language / 语言"><LanguageIcon fontSize="small"/></IconButton>
+          <Menu anchorEl={languageAnchor} open={Boolean(languageAnchor)} onClose={()=>setLanguageAnchor(null)}>
+            {languages.map(([code,label])=><MenuItem key={code} selected={i18n.resolvedLanguage===code} onClick={()=>{void i18n.changeLanguage(code);setLanguageAnchor(null);}}>{label}</MenuItem>)}
+          </Menu>
+          <IconButton className="oa-icon" onClick={onChangeMode} aria-label="Change color theme" title={mode}>{mode==='dark'?<DarkModeIcon fontSize="small"/>:<LightModeIcon fontSize="small"/>}</IconButton>
           <IconButton
+            className="oa-icon"
             onClick={(event) => setSitesAnchor(event.currentTarget)}
             aria-label="OpenAA sites"
             title="OpenAA sites"
@@ -49,7 +51,7 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
               flexShrink: 0
             }}
           >
-            <GridViewIcon fontSize="small" />
+            <img src="/openaa-ui/icons/grid.svg" width="21" height="21" alt="" />
           </IconButton>
           <Menu
             id="sites-menu"
@@ -71,15 +73,17 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
               }
             }}
           >
-            {familySites.map(([label, href]) => (
+            {sites.map(({id,label,url:href}) => (
               <MenuItem
                 key={href}
                 component="a"
                 href={href}
-                target="_blank"
+                target={id==="box"?undefined:"_blank"}
+                aria-current={id==="box"?"page":undefined}
                 rel="noopener noreferrer"
                 onClick={() => setSitesAnchor(null)}
                 sx={{
+                  fontWeight: id==="box"?700:400,
                   minHeight: 38,
                   fontSize: 13,
                   borderRadius: '8px',
@@ -92,14 +96,7 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
               </MenuItem>
             ))}
           </Menu>
-          <Select size="small" value={i18n.resolvedLanguage || 'en'} inputProps={{ 'aria-label': 'Language / 语言' }}
-            onChange={(event) => { void i18n.changeLanguage(event.target.value); }}
-            sx={{ minWidth: { xs: 98, sm: 120 }, '& fieldset': { border: 0 } }}>
-            {languages.map(([code, label]) => <MenuItem key={code} value={code}>{label}</MenuItem>)}
-          </Select>
-          <IconButton onClick={onChangeMode} aria-label="Change color theme" title={mode}>
-            {mode === 'dark' ? <DarkModeIcon /> : <LightModeIcon />}
-          </IconButton>
+          <IconButton className="oa-icon" onClick={()=>void share()} aria-label="Share"><img src="/openaa-ui/icons/share.svg" width="21" height="21" alt=""/></IconButton>
         </Stack>
       </Toolbar>
     </AppBar>
