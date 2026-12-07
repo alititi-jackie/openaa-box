@@ -12,7 +12,7 @@ import { SnackbarProvider } from 'notistack';
 import { tools } from '../tools';
 import './index.css';
 import { darkTheme, lightTheme } from '../config/muiConfig';
-import ScrollToTopButton from './ScrollToTopButton';
+
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
 import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
@@ -90,7 +90,7 @@ function App() {
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
         </SnackbarProvider>
-        <ScrollToTopButton />
+
       </ThemeProvider>
     </I18nextProvider>
   );
