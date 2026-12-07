@@ -127,10 +127,11 @@ export default function Hero() {
   return (
     <Box width={{ xs: '90%', md: '80%', lg: '60%' }}>
       <Stack mb={1} direction={'row'} spacing={1} justifyContent={'center'}>
-        <Typography sx={{ textAlign: 'center' }} fontSize={{ xs: 25, md: 30 }}>
+        <Typography component="h1" sx={{ textAlign: 'center' }} fontSize={{ xs: 25, md: 30 }}>
           {t('translation:hero.title')}{' '}
           <Typography
             fontSize={{ xs: 25, md: 30 }}
+            component="span"
             display={'inline'}
             color={'primary'}
           >

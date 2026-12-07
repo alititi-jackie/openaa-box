@@ -85,8 +85,8 @@
     }
   },
   "hero": {
-    "brand": "OpenAA Box",
-    "description": "免费的图片、PDF、音视频、文本处理与日常计算工具，打开浏览器即可使用。",
+    "brand": "OpenAA Box 百宝箱",
+    "description": "免费的在线工具库，提供图片、PDF、音视频、文本、格式转换与日常计算工具，打开浏览器即可使用。",
     "examples": {
       "calculateNumberSum": "计算数字和",
       "changeGifSpeed": "更改 GIF 速度",
@@ -102,7 +102,7 @@
       "noResult": "未找到结果 请尝试调整搜索或筛选条件",
       "placeholder": "搜索所有工具"
     },
-    "title": "快速完成工作"
+    "title": "免费在线工具箱"
   },
   "inputFooter": {
     "clear": "清除",

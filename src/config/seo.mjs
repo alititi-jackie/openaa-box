@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://box.openaa.com';
-export const HOME_TITLE = 'OpenAA Box — Free Online Tools';
+export const HOME_TITLE = 'OpenAA Box 百宝箱 - 免费在线工具箱与实用工具库 | Free Online Tools';
 export const HOME_DESCRIPTION =
-  'Free online tools for images, PDFs, video, audio, text, dates and everyday calculations. Available in multiple languages.';
+  'OpenAA Box 百宝箱是免费的在线工具箱，提供图片处理、PDF、视频音频、文本、格式转换和计算工具。Free online tools for everyday tasks.';
 
 /** @param {{path?: string, name?: string, description?: string, kind?: string, category?: {name: string, path: string}, language?: string}} options */
 export function createSeo({
@@ -16,7 +16,7 @@ export function createSeo({
     path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}/`;
   const url = SITE_URL + normalizedPath;
   const title = kind === 'home' ? HOME_TITLE : `${name} - OpenAA Box`;
-  const summary = description.replace(/\s+/g, ' ').trim();
+  const summary = (kind === 'home' ? HOME_DESCRIPTION : description).replace(/\s+/g, ' ').trim();
   const image = `${SITE_URL}/favicon/android-chrome-512x512.png`;
   const graph = [
     {
@@ -28,6 +28,7 @@ export function createSeo({
             : 'WebApplication',
       '@id': `${url}#${kind}`,
       name: kind === 'home' ? 'OpenAA Box' : name,
+      ...(kind === 'home' ? { alternateName: ['Box 百宝箱', 'Box 工具箱', 'OpenAA 工具箱'] } : {}),
       url,
       description: summary,
       inLanguage: language,

@@ -9,10 +9,10 @@ const categories = new Set();
 const translations = JSON.parse(
   await readFile('public/locales/en/translation.json', 'utf8')
 );
-async function translate(key) {
+async function translate(key, language = 'en') {
   const [ns, path] = key.split(':');
   const locale = JSON.parse(
-    await readFile(`public/locales/en/${ns}.json`, 'utf8')
+    await readFile(`public/locales/${language}/${ns}.json`, 'utf8')
   );
   const text = path.split('.').reduce((value, part) => value?.[part], locale);
   if (typeof text !== 'string' || !text.trim())
@@ -50,11 +50,14 @@ async function visit(file, inheritedCategory = null, prefix = '') {
     const descriptionKey = source.match(/\bdescription:\s*['"]([^'"]+)['"]/);
     if (!descriptionKey) throw new Error(`Missing description: ${file}`);
     const description = await translate(descriptionKey[1]);
+    const zhName = await translate(name[1], 'zh').catch(() => title);
+    const zhDescription = await translate(descriptionKey[1], 'zh').catch(() => description);
     const path = `${category[1]}/${prefix}${slug[1]}`;
     if (routes.has(path)) throw new Error(`Duplicate route: ${path}`);
     routes.set(path, {
       name: title,
       description,
+      zhName, zhDescription,
       kind: 'tool',
       category: {
         name: translations.categories[category[1]].title,
@@ -95,6 +98,12 @@ for (const category of categories)
     kind: 'category'
   });
 if (routes.size < 50) throw new Error('Tool registry unexpectedly small');
+const zh = JSON.parse(await readFile('public/locales/zh/translation.json', 'utf8'));
+for (const category of categories) {
+  const data = routes.get(`categories/${category}`);
+  data.zhName = zh.categories[category]?.title || data.name;
+  data.zhDescription = zh.categories[category]?.description || data.description;
+}
 const shell = await readFile('dist/index.html', 'utf8');
 function renderHead(seo, noindex = false) {
   const marker = 'data-react-helmet="true"';
@@ -128,16 +137,26 @@ function renderHead(seo, noindex = false) {
     ).replace(/</g, '\\u003c')}</script>`
   ].join('\n');
 }
+function renderBody(path = '', data = null) {
+  const links = [...routes.entries()].filter(([key, value]) =>
+    !data ? value.kind === 'category' : data.kind === 'category' ? value.category?.path === path : value.kind === 'tool' && value.category?.path === data.category?.path && key !== path
+  );
+  const heading = data ? data.name : 'OpenAA Box 百宝箱';
+  const description = data ? data.description : '免费在线工具箱与实用工具库，提供图片、PDF、音视频、文本、格式转换和计算工具。';
+  const chinese = data && data.zhName !== data.name ? '<section lang="zh"><h2>'+escape(data.zhName)+'</h2><p>'+escape(data.zhDescription)+'</p></section>' : '';
+  return '<main><h1>'+escape(heading)+'</h1><p>'+escape(description)+'</p>'+chinese+'<nav aria-label="Related tools"><ul>'+links.map(([key,value])=>'<li><a href="/'+escape(key)+'/">'+escape(value.name)+(value.zhName && value.zhName!==value.name?' <span lang="zh">'+escape(value.zhName)+'</span>':'')+'</a></li>').join('')+'</ul></nav><p><a href="https://tools.openaa.com/">OpenAA 生活工具库 / US life tools</a></p></main>';
+}
+const withBody = (html, path, data) => html.replace('<div id="root"></div>', '<div id="root">'+renderBody(path,data)+'</div>');
 const homeSeo = createSeo({ description: translations.hero.description });
 await writeFile(
   'dist/index.html',
-  shell.replace('</head>', `${renderHead(homeSeo)}\n</head>`)
+  withBody(shell.replace('</head>', `${renderHead(homeSeo)}\n</head>`))
 );
 for (const [path, data] of routes) {
   const directory = `dist/${path}`;
   await mkdir(directory, { recursive: true });
   const seo = createSeo({ path, ...data });
-  const html = shell.replace('</head>', `${renderHead(seo)}\n</head>`);
+  const html = withBody(shell.replace('</head>', `${renderHead(seo)}\n</head>`), path, data);
   await writeFile(`${directory}/index.html`, html);
 }
 await writeFile(

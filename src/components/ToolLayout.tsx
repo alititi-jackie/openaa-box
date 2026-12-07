@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import React, { ReactNode } from 'react';
 import ToolHeader from './ToolHeader';
 import Separator from './Separator';
@@ -30,7 +30,7 @@ export default function ToolLayout({
     shortDescription: FullI18nKey;
   };
 }) {
-  const { t } = useTranslation([
+  const { t, i18n: locale } = useTranslation([
     'translation',
     getI18nNamespaceFromToolCategory(type)
   ]);
@@ -52,6 +52,13 @@ export default function ToolLayout({
         icon: tool.icon
       })) ?? [];
 
+  const relatedLinks: Record<string, [string, string, string]> = {
+    'image-generic/compress': ['image-compressor', '图片压缩', 'Image compressor'],
+    'converters/convert-to-jpg': ['image-converter', '图片格式转换', 'Image converter'],
+    'string/password-generator': ['password-generator', '密码生成器', 'Password generator'],
+    'time/time-between-dates': ['date-difference', '日期间隔计算', 'Date difference']
+  };
+  const relatedLink = relatedLinks[fullPath.replace(/^\\/+|\\/+$/g, '')];
   return (
     <Box
       width={'100%'}
@@ -69,6 +76,7 @@ export default function ToolLayout({
           path={fullPath}
         />
         {children}
+        {relatedLink && <Box sx={{ mt: 3, p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}><Typography component="h2" variant="h6">{locale.resolvedLanguage === 'zh' ? 'OpenAA 生活工具库 · 相关工具' : 'Related tools from OpenAA Tools'}</Typography><Link href="https://tools.openaa.com/">{locale.resolvedLanguage === 'zh' ? '查看美国生活工具' : 'Explore US life tools'}</Link></Box>
         <Separator backgroundColor="#5581b5" margin="50px" />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {

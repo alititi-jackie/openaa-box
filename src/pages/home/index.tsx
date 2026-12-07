@@ -1,10 +1,14 @@
-import { Box, useTheme } from '@mui/material';
+import { Box, Link, Typography, useTheme } from '@mui/material';
 import Hero from 'components/Hero';
 import Categories from './Categories';
 import { useUserTypeFilter } from 'providers/UserTypeFilterProvider';
 import UserTypeFilter from '@components/UserTypeFilter';
 
+import { useTranslation } from 'react-i18next';
+
 export default function Home() {
+  const { i18n } = useTranslation();
+  const zh = i18n.resolvedLanguage === 'zh';
   const theme = useTheme();
   const { selectedUserTypes, setSelectedUserTypes } = useUserTypeFilter();
   return (
@@ -36,6 +40,11 @@ export default function Home() {
         />
       </Box>
       <Categories />
+      <Box component="section" sx={{ width: '90%', maxWidth: 1000, mt: 4, p: 2, border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper' }}>
+        <Typography component="h2" variant="h6">{zh ? '关于 OpenAA Box 百宝箱' : 'About OpenAA Box'}</Typography>
+        <Typography>{zh ? '免费的在线工具箱与实用工具库，提供图片、PDF、音视频、文本、格式转换和计算工具。' : 'Free online toolbox for images, PDFs, audio, video, text, conversions and calculations.'}</Typography>
+        <Link href="https://tools.openaa.com/">{zh ? 'OpenAA 生活工具库 — 美国华人实用生活工具' : 'OpenAA Tools — US everyday life utilities'}</Link>
+      </Box>
     </Box>
   );
 }
