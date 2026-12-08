@@ -1,4 +1,10 @@
-import { BrowserRouter, useRoutes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  useRoutes,
+  useLocation,
+  matchRoutes,
+  type RouteObject
+} from 'react-router-dom';
 import routesConfig from '../config/routesConfig';
 import Navbar from './Navbar';
 import SiteNavProgress from './SiteNavProgress';
@@ -19,12 +25,49 @@ import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
 
 export type Mode = 'dark' | 'light' | 'system';
 
-const AppRoutes = () => {
-  const updatedRoutesConfig = [...routesConfig];
+const buildRoutes = (): RouteObject[] => {
+  const all = [...routesConfig];
   tools.forEach((tool) => {
-    updatedRoutesConfig.push({ path: tool.path, element: tool.component() });
+    all.push({ path: tool.path, element: tool.component() });
   });
-  return useRoutes(updatedRoutesConfig);
+  return all;
+};
+
+const AppRoutes = () => useRoutes(buildRoutes());
+
+// Standalone 404 (openaa-ui 0.7.2): the catch-all route renders without the app shell.
+const Shell = ({
+  mode,
+  onToggleMode
+}: {
+  mode: Mode;
+  onToggleMode: () => void;
+}) => {
+  const location = useLocation();
+  const matched = matchRoutes(buildRoutes(), location);
+  const isNotFound =
+    !matched || matched[matched.length - 1].route.path === '*';
+  return (
+    <>
+      {!isNotFound && <SiteNavProgress />}
+      <Box
+        sx={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column'
+        }}
+      >
+        {!isNotFound && <Navbar mode={mode} onChangeMode={onToggleMode} />}
+        <Suspense fallback={null}>
+          <PageSeo />
+        </Suspense>
+        <Suspense fallback={<Loading />}>
+          <AppRoutes />
+        </Suspense>
+        {!isNotFound && <Footer />}
+      </Box>
+    </>
+  );
 };
 
 function App() {
@@ -63,29 +106,13 @@ function App() {
           <CustomSnackBarProvider>
             <UserTypeFilterProvider>
               <BrowserRouter>
-                <SiteNavProgress />
-                <Box
-                  sx={{
-                    minHeight: '100vh',
-                    display: 'flex',
-                    flexDirection: 'column'
+                <Shell
+                  mode={mode}
+                  onToggleMode={() => {
+                    setMode((prev) => nextMode(prev));
+                    localStorage.setItem('theme', nextMode(mode));
                   }}
-                >
-                  <Navbar
-                    mode={mode}
-                    onChangeMode={() => {
-                      setMode((prev) => nextMode(prev));
-                      localStorage.setItem('theme', nextMode(mode));
-                    }}
-                  />
-                  <Suspense fallback={null}>
-                    <PageSeo />
-                  </Suspense>
-                  <Suspense fallback={<Loading />}>
-                    <AppRoutes />
-                  </Suspense>
-                  <Footer />
-                </Box>
+                />
               </BrowserRouter>
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
