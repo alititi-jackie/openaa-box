@@ -58,7 +58,7 @@ export default function ToolLayout({
     'string/password-generator': ['password-generator', '密码生成器', 'Password generator'],
     'time/time-between-dates': ['date-difference', '日期间隔计算', 'Date difference']
   };
-  const relatedLink = relatedLinks[fullPath.replace(/^\\/+|\\/+$/g, '')];
+  const relatedLink = relatedLinks[fullPath.replace(/^\/+|\/+$/g, '')];
   return (
     <Box
       width={'100%'}
@@ -76,7 +76,7 @@ export default function ToolLayout({
           path={fullPath}
         />
         {children}
-        {relatedLink && <Box sx={{ mt: 3, p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}><Typography component="h2" variant="h6">{locale.resolvedLanguage === 'zh' ? 'OpenAA 生活工具库 · 相关工具' : 'Related tools from OpenAA Tools'}</Typography><Link href="https://tools.openaa.com/">{locale.resolvedLanguage === 'zh' ? '查看美国生活工具' : 'Explore US life tools'}</Link></Box>
+        {relatedLink && <Box sx={{ mt: 3, p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}><Typography component="h2" variant="h6">{locale.resolvedLanguage === 'zh' ? 'OpenAA 生活工具库 · 相关工具' : 'Related tools from OpenAA Tools'}</Typography><Link href="https://tools.openaa.com/">{locale.resolvedLanguage === 'zh' ? '查看美国生活工具' : 'Explore US life tools'}</Link></Box>}
         <Separator backgroundColor="#5581b5" margin="50px" />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {
