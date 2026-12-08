@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 type Phase = 'idle' | 'loading' | 'done';
 
-const BAR_COLOR = '#2563eb';
-const TRACK_COLOR = 'rgba(37,99,235,0.15)';
+const BAR_COLOR = '#1a73e8';
+const TRACK_COLOR = 'rgba(26,115,232,0.15)';
 const GROW_TRANSITION = 'width 5s cubic-bezier(0.1, 0.6, 0.2, 1)';
 const DONE_TRANSITION = 'width 200ms ease-out';
 
