@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 const css = `
 html,body{background:#fff !important}
+.oa-floating-navigation{display:none !important}
 .oa-404{max-width:640px;margin:0 auto;padding:64px 20px 56px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
 .oa-404-brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#111827}
 .oa-404-brand img{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);border-radius:50%;display:block}
