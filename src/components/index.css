@@ -9,3 +9,7 @@
 [data-oa-box-mode="dark"] .oa-chips button:not([aria-current="true"]) { background:var(--oa-surface); color:var(--oa-muted); }
 [data-oa-box-mode="dark"] .oa-icon:hover { background:#30363d; }
 [data-oa-box-mode="dark"] .oa-icon img { filter:invert(1); }
+
+/* The shared header is intentionally wider than the directory. */
+.oa-header-inner.MuiToolbar-root { max-width:1440px; }
+@media(max-width:350px){ .oa-header-inner .oa-icon { width:32px; } .oa-header-inner .MuiTypography-root { font-size:13px; } }
