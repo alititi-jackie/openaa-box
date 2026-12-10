@@ -69,7 +69,7 @@ const Shell = ({
         <Suspense fallback={<Loading />}>
           <AppRoutes />
         </Suspense>
-        {!isNotFound && <Footer showAbout={pathname === '/'} />}
+        {!isNotFound && <Footer />}
       </Box>
     </>
   );
