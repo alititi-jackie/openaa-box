@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Chip } from '@mui/material';
+import { Box } from '@mui/material';
 import { UserType } from '@tools/defineTool';
 import { useTranslation } from 'react-i18next';
 
@@ -17,7 +17,7 @@ export default function UserTypeFilter({
   const { t } = useTranslation('translation');
   if (userTypes.length <= 1) return null;
   return (
-    <Box
+    <Box className="oa-chips"
       sx={{
         display: 'flex',
         flexWrap: 'wrap',
@@ -28,10 +28,10 @@ export default function UserTypeFilter({
       }}
     >
       {userTypes.map((userType) => (
-        <Chip
+        <button type="button"
           key={userType}
-          label={t(`userTypes.${userType}`)}
-          color={selectedUserTypes.includes(userType) ? 'primary' : 'default'}
+          aria-current={selectedUserTypes.includes(userType) ? 'true' : undefined}
+          aria-pressed={selectedUserTypes.includes(userType)}
           onClick={() => {
             const isSelected = selectedUserTypes.includes(userType);
             const newUserTypes = isSelected
@@ -39,8 +39,7 @@ export default function UserTypeFilter({
               : [...selectedUserTypes, userType];
             onUserTypesChange(newUserTypes);
           }}
-          sx={{ cursor: 'pointer' }}
-        />
+        >{t(`userTypes.${userType}`)}</button>
       ))}
     </Box>
   );
