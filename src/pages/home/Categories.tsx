@@ -64,17 +64,6 @@ const SingleCategory = function ({
               <Link className="oa-btn oa-btn-block" to={'/categories/' + category.type}>{seeAllText}</Link>
               <Link className="oa-btn-secondary oa-btn-block" to={'/' + category.example.path.replace(/^\/+/, '')}>{tryText}</Link>
             </div>
-              <Grid item xs={12} md={6}>
-                <Button
-                  sx={{ backgroundColor: 'background.default', height: '100%' }}
-                  fullWidth
-                  onClick={() => navigate(category.example.path)}
-                  variant={'outlined'}
-                >
-                  {tryText}
-                </Button>
-              </Grid>
-            </Grid>
           </Stack>
     </div>
   );
