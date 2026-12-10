@@ -49,10 +49,10 @@ const SingleCategory = function ({
       onMouseEnter={toggleHover}
       onMouseLeave={toggleHover}
     >
-      <Card
+      <Card className="oa-card" elevation={0}
         sx={{
           height: '100%',
-          backgroundColor: hovered ? 'background.hover' : 'background.paper'
+          p: 0
         }}
       >
         <CardContent sx={{ height: '100%' }}>
@@ -73,7 +73,7 @@ const SingleCategory = function ({
                 />
                 <Link
                   style={{
-                    fontSize: 20,
+                    fontSize: 16,
                     fontWeight: 700,
                     color: theme.palette.mode === 'dark' ? 'white' : 'black'
                   }}
@@ -82,7 +82,7 @@ const SingleCategory = function ({
                   {categoryTitle}
                 </Link>
               </Stack>
-              <Typography sx={{ mt: 2 }}>{categoryDescription}</Typography>
+              <Typography className="oa-card-desc">{categoryDescription}</Typography>
             </Box>
             <Grid container spacing={2} mt={2}>
               <Grid item xs={12} md={6}>
@@ -119,7 +119,7 @@ export default function Categories() {
   const categories = getToolsByCategory(selectedUserTypes, t);
 
   return (
-    <Grid width={'80%'} container spacing={2}>
+    <Grid width={'100%'} container spacing={2}>
       {categories.map((category, index) => (
         <SingleCategory key={category.type} category={category} index={index} />
       ))}
