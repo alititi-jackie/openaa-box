@@ -46,9 +46,6 @@ const SingleCategory = function ({
                 <Icon
                   icon={category.icon}
                   fontSize={'60px'}
-                  style={{
-                    transform: `scale(${hovered ? 1.1 : 1}`
-                  }}
                   color={categoriesColors[index % categoriesColors.length]}
                 />
                 <Link
