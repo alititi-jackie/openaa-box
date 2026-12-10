@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import { categoriesColors } from 'config/uiConfig';
 import { Icon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
-import { getI18nNamespaceFromToolCategory } from '@utils/string';
+import { validNamespaces } from '../../i18n';
 import { useUserTypeFilter } from '../../providers/UserTypeFilterProvider';
 
 type ArrayElement<ArrayType extends readonly unknown[]> =
@@ -18,20 +18,15 @@ const SingleCategory = function ({
   category: ArrayElement<ReturnType<typeof getToolsByCategory>>;
   index: number;
 }) {
-  const { t } = useTranslation(getI18nNamespaceFromToolCategory(category.type));
+  const { t } = useTranslation(validNamespaces);
 
-  // Get translated category title and description
-  const categoryTitle = t(`categories.${category.type}.title`, category.title);
-  const categoryDescription = t(
-    `categories.${category.type}.description`,
-    category.description
-  );
+  const categoryTitle = category.title;
+  const categoryDescription = category.description;
   const seeAllText = t('translation:categories.seeAll', 'See all {{title}}', {
     title: categoryTitle
   });
   const tryText = t('translation:categories.try', 'Try {{title}}', {
-    //@ts-ignore
-    title: t(category.example.title)
+    title: category.example.title ? t(category.example.title as import('../../i18n').FullI18nKey) : ''
   });
 
   return (
@@ -68,7 +63,7 @@ const SingleCategory = function ({
 
 export default function Categories() {
   const { selectedUserTypes } = useUserTypeFilter();
-  const { t } = useTranslation();
+  const { t } = useTranslation(validNamespaces);
   const categories = getToolsByCategory(selectedUserTypes, t);
 
   return (

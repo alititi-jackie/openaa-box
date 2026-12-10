@@ -1,7 +1,6 @@
 import { Box, Button, Stack, styled, useTheme } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import ToolBreadcrumb from './ToolBreadcrumb';
-import { capitalizeFirstLetter } from '../utils/string';
 import Grid from '@mui/material/Grid';
 import { Icon, IconifyIcon } from '@iconify/react';
 import { categoriesColors } from '../config/uiConfig';
@@ -38,7 +37,7 @@ function ToolLinks() {
   useEffect(() => {
     const timeout = setTimeout(() => {
       const element = document.getElementById('examples');
-      if (element && isVisible(element)) {
+      if (element) {
         setExamplesVisible(true);
       }
     }, 500);
@@ -49,9 +48,6 @@ function ToolLinks() {
   const scrollToElement = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
-  function isVisible(elm: HTMLElement | null) {
-    return !!elm;
-  }
   return (
     <Grid container spacing={2} mt={1}>
       {isMd && (
@@ -78,11 +74,6 @@ function ToolLinks() {
           </StyledButton>
         </Grid>
       )}
-      {/*<Grid item md={12} lg={4}>*/}
-      {/*  <StyledButton fullWidth variant="outlined" href="#tour">*/}
-      {/*    Learn How to Use*/}
-      {/*  </StyledButton>*/}
-      {/*</Grid>*/}
     </Grid>
   );
 }
@@ -95,8 +86,9 @@ export default function ToolHeader({
   path
 }: ToolHeaderProps) {
   const theme = useTheme();
-  const { t } = useTranslation();
-  const [bookmarked, setBookmarked] = useState<boolean>(isBookmarked(path));
+  const { t } = useTranslation(validNamespaces);
+  const [bookmarked, setBookmarked] = useState<boolean>(() => isBookmarked(path));
+  useEffect(() => setBookmarked(isBookmarked(path)), [path]);
   return (
     <Box my={4}>
       <ToolBreadcrumb
@@ -118,7 +110,7 @@ export default function ToolHeader({
               {title}
             </Typography>
             <IconButton
-              onClick={(e) => {
+              onClick={() => {
                 toggleBookmarked(path);
                 setBookmarked(!bookmarked);
               }}

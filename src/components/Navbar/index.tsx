@@ -6,15 +6,13 @@ import sites from '../../config/openaa-sites.json';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
-import { Mode } from '../App';
+import type { Mode } from '../App';
 
 const languages = [
   ['en', 'English'], ['zh', '中文'], ['es', 'Español'], ['fr', 'Français'],
   ['de', 'Deutsch'], ['pt', 'Português'], ['ja', '日本語'], ['hi', 'हिंदी'],
   ['nl', 'Nederlands'], ['ru', 'Русский'], ['uk', 'Українська']
 ];
-
-
 
 export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMode: () => void }) {
   const { i18n } = useTranslation();
@@ -25,7 +23,15 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
     const ui = (window as Window & { OpenAAUI?: { share?: (data: ShareData, notify: (ok: boolean) => void) => Promise<void>; toast?: (message: string) => void } }).OpenAAUI;
     const data = { title: document.title, url: window.location.href };
     if (ui?.share) await ui.share(data, ok => ui.toast?.(ok ? (i18n.resolvedLanguage === 'zh' ? '链接已复制' : 'Link copied') : (i18n.resolvedLanguage === 'zh' ? '复制失败' : 'Could not copy link')));
-    else if (navigator.share) await navigator.share(data).catch(() => {});
+    else {
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+        await navigator.clipboard.writeText(data.url);
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        window.prompt('URL', data.url);
+      }
+    }
   };
   return (
     <header className="oa-header oa-box-header">

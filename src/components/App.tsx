@@ -25,15 +25,12 @@ import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
 
 export type Mode = 'dark' | 'light' | 'system';
 
-const buildRoutes = (): RouteObject[] => {
-  const all = [...routesConfig];
-  tools.forEach((tool) => {
-    all.push({ path: tool.path, element: tool.component() });
-  });
-  return all;
-};
+const appRoutes: RouteObject[] = [
+  ...routesConfig,
+  ...tools.map(tool => ({ path: tool.path, element: tool.component() }))
+];
 
-const AppRoutes = () => useRoutes(buildRoutes());
+const AppRoutes = () => useRoutes(appRoutes);
 
 // Standalone 404 (openaa-ui 0.7.2): the catch-all route renders without the app shell.
 const Shell = ({
@@ -44,9 +41,10 @@ const Shell = ({
   onToggleMode: () => void;
 }) => {
   const location = useLocation();
-  const matched = matchRoutes(buildRoutes(), location);
+  const matched = matchRoutes(appRoutes, location);
   const isNotFound =
     !matched || matched[matched.length - 1].route.path === '*';
+  const content = <Suspense fallback={<Loading />}><AppRoutes /></Suspense>;
   return (
     <>
       {!isNotFound && <SiteNavProgress />}
@@ -62,13 +60,7 @@ const Shell = ({
         <Suspense fallback={null}>
           <PageSeo />
         </Suspense>
-        {isNotFound ? (
-          <Suspense fallback={<Loading />}><AppRoutes /></Suspense>
-        ) : (
-          <div className="oa-box-main">
-            <Suspense fallback={<Loading />}><AppRoutes /></Suspense>
-          </div>
-        )}
+        {isNotFound ? content : <div className="oa-box-main">{content}</div>}
         {!isNotFound && <Footer />}
       </Box>
     </>
@@ -126,7 +118,6 @@ function App() {
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
         </SnackbarProvider>
-
       </ThemeProvider>
     </I18nextProvider>
   );

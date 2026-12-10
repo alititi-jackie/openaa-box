@@ -1,4 +1,3 @@
-import { Box } from '@mui/material';
 import { UserType } from '@tools/defineTool';
 import { useTranslation } from 'react-i18next';
 
@@ -16,16 +15,7 @@ export default function UserTypeFilter({
   const { t } = useTranslation('translation');
   if (userTypes.length <= 1) return null;
   return (
-    <Box className="oa-chips"
-      sx={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 1,
-        minWidth: 200,
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}
-    >
+    <div className="oa-chips" style={{ justifyContent: "center" }}>
       {userTypes.map((userType) => (
         <button type="button"
           key={userType}
@@ -40,6 +30,6 @@ export default function UserTypeFilter({
           }}
         >{t(`userTypes.${userType}`)}</button>
       ))}
-    </Box>
+    </div>
   );
 }

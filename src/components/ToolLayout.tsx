@@ -1,16 +1,15 @@
 import { Box, Link, Typography } from '@mui/material';
-import React, { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import ToolHeader from './ToolHeader';
 import AllTools from './allTools/AllTools';
 import { getToolsByCategory } from '@tools/index';
 import {
-  capitalizeFirstLetter,
-  getI18nNamespaceFromToolCategory
+  capitalizeFirstLetter
 } from '../utils/string';
 import { IconifyIcon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
 import { ToolCategory } from '@tools/defineTool';
-import { FullI18nKey } from '../i18n';
+import { FullI18nKey, validNamespaces } from '../i18n';
 
 export default function ToolLayout({
   children,
@@ -23,27 +22,18 @@ export default function ToolLayout({
   type: ToolCategory;
   fullPath: string;
   children: ReactNode;
-  i18n?: {
+  i18n: {
     name: FullI18nKey;
     description: FullI18nKey;
     shortDescription: FullI18nKey;
   };
 }) {
-  const { t, i18n: locale } = useTranslation([
-    'translation',
-    getI18nNamespaceFromToolCategory(type)
-  ]);
-
-  // Use i18n keys if available, otherwise fall back to provided strings
-  //@ts-ignore
-  const toolTitle: string = t(i18n.name);
-  //@ts-ignore
-  const toolDescription: string = t(i18n.description);
-
+  const { t, i18n: locale } = useTranslation(validNamespaces);
+  const toolTitle = t(i18n.name);
+  const toolDescription = t(i18n.description);
+  const category = getToolsByCategory([], t).find(item => item.type === type);
   const otherCategoryTools =
-    getToolsByCategory([], t)
-      .find((category) => category.type === type)
-      ?.tools.filter((tool) => t(tool.name) !== toolTitle)
+    category?.tools.filter(tool => tool.path !== fullPath)
       .map((tool) => ({
         title: tool.name,
         description: tool.shortDescription,
@@ -51,13 +41,7 @@ export default function ToolLayout({
         icon: tool.icon
       })) ?? [];
 
-  const relatedLinks: Record<string, [string, string, string]> = {
-    'image-generic/compress': ['image-compressor', '图片压缩', 'Image compressor'],
-    'converters/convert-to-jpg': ['image-converter', '图片格式转换', 'Image converter'],
-    'string/password-generator': ['password-generator', '密码生成器', 'Password generator'],
-    'time/time-between-dates': ['date-difference', '日期间隔计算', 'Date difference']
-  };
-  const relatedLink = relatedLinks[fullPath.replace(/^\/+|\/+$/g, '')];
+  const relatedLink = ['image-generic/compress', 'converters/convert-to-jpg', 'string/password-generator', 'time/time-between-dates'].includes(fullPath);
   return (
     <Box
       width={'100%'}
@@ -79,11 +63,7 @@ export default function ToolLayout({
         <hr style={{ border: 0, borderTop: "1px solid var(--oa-border)", margin: "32px 0" }} />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {
-            type: capitalizeFirstLetter(
-              getToolsByCategory([], t).find(
-                (category) => category.type === type
-              )!.title
-            )
+            type: capitalizeFirstLetter(category?.title ?? type)
           })}
           toolCards={otherCategoryTools}
         />

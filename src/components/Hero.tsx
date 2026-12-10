@@ -11,8 +11,7 @@ import {
 import Typography from '@mui/material/Typography';
 import SearchIcon from '@mui/icons-material/Search';
 import Grid from '@mui/material/Grid';
-import { useState } from 'react';
-import { DefinedTool } from '@tools/defineTool';
+import { useMemo, useState } from 'react';
 import { filterTools, tools } from '@tools/index';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react';
@@ -52,7 +51,7 @@ export default function Hero() {
   const [inputValue, setInputValue] = useState<string>('');
   const theme = useTheme();
   const { selectedUserTypes } = useUserTypeFilter();
-  const [filteredTools, setFilteredTools] = useState<DefinedTool[]>(tools);
+  const filteredTools = useMemo(() => filterTools(tools, inputValue, selectedUserTypes, t), [inputValue, selectedUserTypes, t]);
   const [bookmarkedToolPaths, setBookmarkedToolPaths] = useState<string[]>(
     getBookmarkedToolPaths()
   );
@@ -97,16 +96,8 @@ export default function Hero() {
     }
   ];
 
-  const handleInputChange = (
-    _event: React.ChangeEvent<{}>,
-    newInputValue: string
-  ) => {
-    setInputValue(newInputValue);
-    setFilteredTools(filterTools(tools, newInputValue, selectedUserTypes, t));
-  };
-
   const toolsMap = new Map<string, ToolInfo>();
-  for (const tool of filteredTools) {
+  for (const tool of tools) {
     toolsMap.set(tool.path, {
       label: tool.name,
       url: '/' + tool.path
@@ -164,6 +155,7 @@ export default function Hero() {
           );
         }}
         inputValue={inputValue}
+        onInputChange={(_, value) => setInputValue(value)}
         getOptionLabel={(option) => t(option.name)}
         renderInput={(params) => (
           <TextField
@@ -174,7 +166,6 @@ export default function Hero() {
               ...params.InputProps,
               endAdornment: <SearchIcon />
             }}
-            onChange={(event) => handleInputChange(event, event.target.value)}
           />
         )}
         renderOption={(props, option) => (
@@ -222,7 +213,7 @@ export default function Hero() {
             </Stack>
           </Box>
         )}
-        onChange={(event, newValue) => {
+        onChange={(_, newValue) => {
           if (newValue) {
             navigate('/' + newValue.path);
           }
