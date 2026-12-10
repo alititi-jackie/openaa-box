@@ -2,17 +2,14 @@ import {
   Box,
   Divider,
   Stack,
-  styled,
   TextField,
   useTheme
 } from '@mui/material';
-import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { filterTools, getToolsByCategory } from '../../tools';
 import Hero from 'components/Hero';
 import {
-  getI18nNamespaceFromToolCategory,
   getToolCategoryTitle
 } from '@utils/string';
 import { Icon } from '@iconify/react';
@@ -23,14 +20,8 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import SearchIcon from '@mui/icons-material/Search';
 import UserTypeFilter from '@components/UserTypeFilter';
 import { useTranslation } from 'react-i18next';
-import { I18nNamespaces, validNamespaces } from '../../i18n';
+import { validNamespaces } from '../../i18n';
 import { useUserTypeFilter } from '../../providers/UserTypeFilterProvider';
-
-const StyledLink = styled(Link)(({ theme }) => ({
-  '&:hover': {
-    color: theme.palette.mode === 'dark' ? 'white' : theme.palette.primary.light
-  }
-}));
 
 export default function ToolsByCategory() {
   const navigate = useNavigate();
@@ -61,9 +52,9 @@ export default function ToolsByCategory() {
   }, []);
 
   return (
-    <Box sx={{ backgroundColor: 'background.default' }}>
+    <Box className="oa-box-directory">
       <Box
-        padding={{ xs: 1, md: 3, lg: 5 }}
+        sx={{ px: 'var(--oa-gutter)', py: 3 }}
         display={'flex'}
         flexDirection={'column'}
         alignItems={'center'}
@@ -73,8 +64,8 @@ export default function ToolsByCategory() {
         <Hero />
       </Box>
       <Divider sx={{ borderColor: theme.palette.primary.main }} />
-      <Box ref={mainContentRef} mt={3} ml={{ xs: 1, md: 2, lg: 3 }} padding={3}>
-        <Stack direction={'row'} justifyContent={'space-between'} spacing={2}>
+      <Box ref={mainContentRef} mt={3} sx={{ px: 'var(--oa-gutter)', pb: 3, scrollMarginTop: '72px' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent={'space-between'} spacing={2}>
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
             <IconButton onClick={() => navigate('/')}>
               <ArrowBackIcon color={'primary'} />
@@ -83,14 +74,12 @@ export default function ToolsByCategory() {
               {t('translation:toolLayout.allToolsTitle', { type: rawTitle })}
             </Typography>
           </Stack>
-          <TextField
+          <TextField className="oa-box-search"
             placeholder={t('translation:hero.search.placeholder')}
             aria-label={t('translation:hero.search.placeholder')}
             InputProps={{
               endAdornment: <SearchIcon />,
               sx: {
-                borderRadius: 4,
-                backgroundColor: 'background.paper',
                 maxWidth: 400
               }
             }}
@@ -110,53 +99,27 @@ export default function ToolsByCategory() {
             onUserTypesChange={setSelectedUserTypes}
           />
         </Box>
-        <Grid container spacing={2}>
+        <div className="oa-box-card-grid">
           {categoryTools.map((tool, index) => (
-            <Grid item xs={12} md={6} lg={4} key={tool.path}>
-              <Stack
-                sx={{
-                  backgroundColor: 'background.paper',
-                  boxShadow: `5px 4px 2px ${
-                    theme.palette.mode === 'dark' ? 'black' : '#E9E9ED'
-                  }`,
-                  cursor: 'pointer',
-                  height: '100%',
-                  '&:hover': {
-                    backgroundColor: theme.palette.background.hover
-                  }
-                }}
-                onClick={() => navigate('/' + tool.path)}
-                direction={'row'}
-                alignItems={'center'}
-                spacing={2}
-                padding={2}
-                border={`1px solid ${theme.palette.background.default}`}
-                borderRadius={2}
-              >
+            <Link className="oa-card oa-box-tool-card" key={tool.path} to={'/' + tool.path}>
                 <Icon
                   icon={tool.icon ?? 'ph:compass-tool-thin'}
                   fontSize={'60px'}
                   color={categoriesColors[index % categoriesColors.length]}
                 />
                 <Box>
-                  <StyledLink
-                    style={{
-                      fontSize: 20
-                    }}
-                    to={'/' + tool.path}
-                  >
+                  <span className="oa-card-title">
                     {/*@ts-ignore*/}
                     {t(tool.name)}
-                  </StyledLink>
-                  <Typography sx={{ mt: 2 }}>
+                  </span>
+                  <Typography className="oa-card-desc">
                     {/*@ts-ignore*/}
                     {t(tool.shortDescription)}
                   </Typography>
                 </Box>
-              </Stack>
-            </Grid>
+            </Link>
           ))}
-        </Grid>
+        </div>
       </Box>
     </Box>
   );

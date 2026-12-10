@@ -1,10 +1,7 @@
 import { getToolsByCategory } from '@tools/index';
-import Grid from '@mui/material/Grid';
-import { Box, Card, CardContent, Stack, useTheme } from '@mui/material';
-import { Link, useNavigate } from 'react-router-dom';
+import { Box, Stack } from '@mui/material';
+import { Link } from 'react-router-dom';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import { useState } from 'react';
 import { categoriesColors } from 'config/uiConfig';
 import { Icon } from '@iconify/react';
 import { useTranslation } from 'react-i18next';
@@ -22,10 +19,6 @@ const SingleCategory = function ({
   index: number;
 }) {
   const { t } = useTranslation(getI18nNamespaceFromToolCategory(category.type));
-  const navigate = useNavigate();
-  const theme = useTheme();
-  const [hovered, setHovered] = useState<boolean>(false);
-  const toggleHover = () => setHovered((prevState) => !prevState);
 
   // Get translated category title and description
   const categoryTitle = t(`categories.${category.type}.title`, category.title);
@@ -42,20 +35,7 @@ const SingleCategory = function ({
   });
 
   return (
-    <Grid
-      item
-      xs={12}
-      md={6}
-      onMouseEnter={toggleHover}
-      onMouseLeave={toggleHover}
-    >
-      <Card
-        sx={{
-          height: '100%',
-          backgroundColor: hovered ? 'background.hover' : 'background.paper'
-        }}
-      >
-        <CardContent sx={{ height: '100%' }}>
+    <div className="oa-card oa-box-category-card">
           <Stack
             direction={'column'}
             height={'100%'}
@@ -66,50 +46,23 @@ const SingleCategory = function ({
                 <Icon
                   icon={category.icon}
                   fontSize={'60px'}
-                  style={{
-                    transform: `scale(${hovered ? 1.1 : 1}`
-                  }}
                   color={categoriesColors[index % categoriesColors.length]}
                 />
                 <Link
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: theme.palette.mode === 'dark' ? 'white' : 'black'
-                  }}
+                  className="oa-card-title"
                   to={'/categories/' + category.type}
                 >
                   {categoryTitle}
                 </Link>
               </Stack>
-              <Typography sx={{ mt: 2 }}>{categoryDescription}</Typography>
+              <Typography className="oa-card-desc">{categoryDescription}</Typography>
             </Box>
-            <Grid container spacing={2} mt={2}>
-              <Grid item xs={12} md={6}>
-                <Button
-                  fullWidth
-                  sx={{ height: '100%' }}
-                  onClick={() => navigate('/categories/' + category.type)}
-                  variant={'contained'}
-                >
-                  {seeAllText}
-                </Button>
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <Button
-                  sx={{ backgroundColor: 'background.default', height: '100%' }}
-                  fullWidth
-                  onClick={() => navigate(category.example.path)}
-                  variant={'outlined'}
-                >
-                  {tryText}
-                </Button>
-              </Grid>
-            </Grid>
+            <div className="oa-box-card-actions">
+              <Link className="oa-btn oa-btn-block" to={'/categories/' + category.type}>{seeAllText}</Link>
+              <Link className="oa-btn-secondary oa-btn-block" to={'/' + category.example.path.replace(/^\/+/, '')}>{tryText}</Link>
+            </div>
           </Stack>
-        </CardContent>
-      </Card>
-    </Grid>
+    </div>
   );
 };
 
@@ -119,10 +72,10 @@ export default function Categories() {
   const categories = getToolsByCategory(selectedUserTypes, t);
 
   return (
-    <Grid width={'80%'} container spacing={2}>
+    <div className="oa-box-card-grid">
       {categories.map((category, index) => (
         <SingleCategory key={category.type} category={category} index={index} />
       ))}
-    </Grid>
+    </div>
   );
 }

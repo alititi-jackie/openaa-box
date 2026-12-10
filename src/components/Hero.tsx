@@ -125,7 +125,7 @@ export default function Hero() {
       : exampleTools;
 
   return (
-    <Box width={{ xs: '90%', md: '80%', lg: '60%' }}>
+    <Box width={'100%'}>
       <Stack mb={1} direction={'row'} spacing={1} justifyContent={'center'}>
         <Typography component="h1" sx={{ textAlign: 'center' }} fontSize={{ xs: 25, md: 30 }}>
           {t('translation:hero.title')}{' '}
@@ -147,7 +147,7 @@ export default function Hero() {
         {t('translation:hero.description')}
       </Typography>
 
-      <Autocomplete
+      <Autocomplete className="oa-box-search"
         sx={{ mb: 2 }}
         autoHighlight
         options={filteredTools}
@@ -172,11 +172,7 @@ export default function Hero() {
             placeholder={t('translation:hero.search.placeholder')}
             InputProps={{
               ...params.InputProps,
-              endAdornment: <SearchIcon />,
-              sx: {
-                borderRadius: 4,
-                backgroundColor: 'background.paper'
-              }
+              endAdornment: <SearchIcon />
             }}
             onChange={(event) => handleInputChange(event, event.target.value)}
           />
@@ -252,7 +248,7 @@ export default function Hero() {
                 borderWidth: 1,
                 padding: 1,
                 borderRadius: 3,
-                borderColor: theme.palette.mode === 'dark' ? '#363b41' : 'grey',
+                borderColor: 'var(--oa-border)',
                 borderStyle: 'solid',
                 backgroundColor: 'background.paper',
                 cursor: 'pointer',

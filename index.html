@@ -6,14 +6,22 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="OpenAA Box" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link href="/assets/fonts/quicksand/quick-sand.css" rel="stylesheet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+<meta name="theme-color" content="#1a73e8" />
+<link rel="stylesheet" href="/openaa-ui/layout.css" />
 <link rel="stylesheet" href="/openaa-ui/header.css" />
+<link rel="stylesheet" href="/openaa-ui/footer.css" />
+<link rel="stylesheet" href="/openaa-ui/controls.css" />
+<link rel="stylesheet" href="/openaa-ui/content.css" />
+<link rel="stylesheet" href="/openaa-ui/navigation.css" />
+<link rel="stylesheet" href="/openaa-ui/feedback.css" />
+<script defer src="/openaa-ui/toast.js"></script>
+<script defer src="/openaa-ui/scripts/actions.js"></script>
 <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
 <script defer src="/openaa-ui/floating-navigation.js"></script>
 <style>
-  html{background:#fff}
+  html{background:var(--oa-surround,#fdfefe)}
   #root{opacity:0;transition:opacity .25s ease-out}
   .oa-splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;z-index:9999;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
   .oa-splash img{width:64px;height:64px;border-radius:16px}

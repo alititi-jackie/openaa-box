@@ -3,9 +3,9 @@
   "short_name": "OpenAA Box",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/favicon.ico",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/x-icon",
       "purpose": "any"
     },
     {
@@ -21,8 +21,8 @@
       "purpose": "any"
     }
   ],
-  "theme_color": "#111111",
-  "background_color": "#111111",
+  "theme_color": "#1a73e8",
+  "background_color": "#fdfefe",
   "display": "standalone",
   "start_url": "/"
 }
