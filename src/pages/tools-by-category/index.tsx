@@ -61,7 +61,7 @@ export default function ToolsByCategory() {
   }, []);
 
   return (
-    <Box sx={{ backgroundColor: 'background.default' }}>
+    <Box className="oa-box-directory">
       <Box
         padding={{ xs: 1, md: 3, lg: 5 }}
         display={'flex'}
@@ -73,8 +73,8 @@ export default function ToolsByCategory() {
         <Hero />
       </Box>
       <Divider sx={{ borderColor: theme.palette.primary.main }} />
-      <Box ref={mainContentRef} mt={3} ml={{ xs: 1, md: 2, lg: 3 }} padding={3}>
-        <Stack direction={'row'} justifyContent={'space-between'} spacing={2}>
+      <Box ref={mainContentRef} mt={3} padding={{ xs: 1, md: 2 }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent={'space-between'} spacing={2}>
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
             <IconButton onClick={() => navigate('/')}>
               <ArrowBackIcon color={'primary'} />
@@ -83,13 +83,13 @@ export default function ToolsByCategory() {
               {t('translation:toolLayout.allToolsTitle', { type: rawTitle })}
             </Typography>
           </Stack>
-          <TextField
+          <TextField className="oa-box-search"
             placeholder={t('translation:hero.search.placeholder')}
             aria-label={t('translation:hero.search.placeholder')}
             InputProps={{
               endAdornment: <SearchIcon />,
               sx: {
-                borderRadius: 4,
+                borderRadius: '999px',
                 backgroundColor: 'background.paper',
                 maxWidth: 400
               }
@@ -113,12 +113,9 @@ export default function ToolsByCategory() {
         <Grid container spacing={2}>
           {categoryTools.map((tool, index) => (
             <Grid item xs={12} md={6} lg={4} key={tool.path}>
-              <Stack
+              <Stack className="oa-card"
                 sx={{
                   backgroundColor: 'background.paper',
-                  boxShadow: `5px 4px 2px ${
-                    theme.palette.mode === 'dark' ? 'black' : '#E9E9ED'
-                  }`,
                   cursor: 'pointer',
                   height: '100%',
                   '&:hover': {
@@ -130,8 +127,6 @@ export default function ToolsByCategory() {
                 alignItems={'center'}
                 spacing={2}
                 padding={2}
-                border={`1px solid ${theme.palette.background.default}`}
-                borderRadius={2}
               >
                 <Icon
                   icon={tool.icon ?? 'ph:compass-tool-thin'}
@@ -141,14 +136,14 @@ export default function ToolsByCategory() {
                 <Box>
                   <StyledLink
                     style={{
-                      fontSize: 20
+                      fontSize: 16
                     }}
                     to={'/' + tool.path}
                   >
                     {/*@ts-ignore*/}
                     {t(tool.name)}
                   </StyledLink>
-                  <Typography sx={{ mt: 2 }}>
+                  <Typography className="oa-card-desc">
                     {/*@ts-ignore*/}
                     {t(tool.shortDescription)}
                   </Typography>
