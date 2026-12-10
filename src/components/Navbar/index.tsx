@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Stack, Menu, MenuItem, IconButton, Typography } from '@mui/material';
+import { Menu, MenuItem } from '@mui/material';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import LanguageIcon from '@mui/icons-material/Language';
@@ -28,19 +28,19 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
     else if (navigator.share) await navigator.share(data).catch(() => {});
   };
   return (
-    <AppBar position="sticky" color="transparent" elevation={0} sx={{ top: 0, flexShrink: 0, bgcolor: 'var(--oa-header-bg)', borderBottom: '1px solid', borderColor: 'var(--oa-border)' }}>
-      <Toolbar className="oa-header-inner" sx={{ width: '100%', maxWidth: 1440, minHeight: '56px !important', mx: 'auto', justifyContent: 'space-between', gap: { xs: 0.5, sm: 1 }, px: { xs: 1, sm: 2 } }}>
-        <Stack component={Link} to="/" direction="row" spacing={1} alignItems="center" sx={{ textDecoration: 'none', color: 'text.primary', flexShrink: 0 }}>
-          <img src="/openaa-logo.png" width="34" height="34" alt="OpenAA" style={{ borderRadius: '50%' }} />
-          <Typography component="span" sx={{ fontSize: { xs: 15, sm: 19 }, fontWeight: 700 }}>OpenAA Box</Typography>
-        </Stack>
-        <Stack direction="row" alignItems="center" spacing={0} sx={{ flexShrink: 0, "& .oa-icon": { width: { xs: 36, sm: 44 }, height: 44, borderRadius: "50%" } }}>
-          <IconButton className="oa-icon" onClick={e=>setLanguageAnchor(e.currentTarget)} aria-label="Language / 语言"><LanguageIcon fontSize="small"/></IconButton>
+    <header className="oa-header oa-box-header">
+      <div className="oa-header-inner">
+        <Link to="/" className="oa-brand">
+          <img src="/openaa-logo.png" alt="OpenAA" />
+          <span className="oa-brand-word"><b>OpenAA Box</b></span>
+        </Link>
+        <div className="oa-actions">
+          <button type="button" className="oa-icon" onClick={e=>setLanguageAnchor(e.currentTarget)} aria-label="Language / 语言"><LanguageIcon fontSize="small"/></button>
           <Menu anchorEl={languageAnchor} open={Boolean(languageAnchor)} onClose={()=>setLanguageAnchor(null)}>
             {languages.map(([code,label])=><MenuItem key={code} selected={i18n.resolvedLanguage===code} onClick={()=>{void i18n.changeLanguage(code);setLanguageAnchor(null);}}>{label}</MenuItem>)}
           </Menu>
-          <IconButton className="oa-icon" onClick={onChangeMode} aria-label="Change color theme" title={mode}>{mode==='dark'?<DarkModeIcon fontSize="small"/>:<LightModeIcon fontSize="small"/>}</IconButton>
-          <IconButton
+          <button type="button" className="oa-icon" onClick={onChangeMode} aria-label="Change color theme" title={mode}>{mode==='dark'?<DarkModeIcon fontSize="small"/>:<LightModeIcon fontSize="small"/>}</button>
+          <button type="button"
             className="oa-icon"
             onClick={(event) => setSitesAnchor(event.currentTarget)}
             aria-label="OpenAA sites"
@@ -48,10 +48,9 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
             aria-haspopup="true"
             aria-expanded={sitesOpen}
             aria-controls={sitesOpen ? 'sites-menu' : undefined}
-
           >
             <img src="/openaa-ui/icons/grid.svg" width="21" height="21" alt="" />
-          </IconButton>
+          </button>
           <Menu
             id="sites-menu"
             anchorEl={sitesAnchor}
@@ -95,9 +94,9 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
               </MenuItem>
             ))}
           </Menu>
-          <IconButton className="oa-icon" onClick={()=>void share()} aria-label="Share"><img src="/openaa-ui/icons/share.svg" width="21" height="21" alt=""/></IconButton>
-        </Stack>
-      </Toolbar>
-    </AppBar>
+          <button type="button" className="oa-icon" onClick={()=>void share()} aria-label="Share"><img src="/openaa-ui/icons/share.svg" width="21" height="21" alt=""/></button>
+        </div>
+      </div>
+    </header>
   );
 }
