@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { tools } from '../tools';
 import { validNamespaces } from '../i18n';
+import { getInfoPage } from '../config/infoPages.mjs';
 import { createSeo } from '../config/seo.mjs';
 import { ToolCategory } from '../tools/defineTool';
 
@@ -17,7 +18,9 @@ export default function PageSeo() {
   const isCategory = tools.some((item) => item.type === category);
   const categoryName = (type: string) =>
     t(`translation:categories.${type as ToolCategory}.title`);
-  const options = tool
+  const info = getInfoPage(path);
+  const zh = i18n.resolvedLanguage?.startsWith('zh');
+  const options = info ? { path, kind: info.kind, name: zh ? info.zhName : info.name, description: zh ? info.zhDescription : info.description } : tool
     ? {
         path,
         name: t(tool.name),
@@ -38,7 +41,7 @@ export default function PageSeo() {
           kind: 'category'
         }
       : { description: t('translation:hero.description') };
-  const found = !path || Boolean(tool) || isCategory;
+  const found = !path || Boolean(tool) || isCategory || Boolean(info);
   const seo = createSeo({
     ...options,
     language: i18n.resolvedLanguage || 'en'

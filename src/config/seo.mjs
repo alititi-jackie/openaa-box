@@ -15,7 +15,7 @@ export function createSeo({
   const normalizedPath =
     path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}/`;
   const url = SITE_URL + normalizedPath;
-  const title = kind === 'home' ? HOME_TITLE : `${name} - OpenAA Box`;
+  const title = kind === 'home' ? HOME_TITLE : `${name}｜OpenAA Box`;
   const summary = (kind === 'home' ? HOME_DESCRIPTION : description).replace(/\s+/g, ' ').trim();
   const image = `${SITE_URL}/favicon/android-chrome-512x512.png`;
   const graph = [
@@ -25,7 +25,7 @@ export function createSeo({
           ? 'WebSite'
           : kind === 'category'
             ? 'CollectionPage'
-            : 'WebApplication',
+            : kind === 'page' ? 'WebPage' : 'WebApplication',
       '@id': `${url}#${kind}`,
       name: kind === 'home' ? 'OpenAA Box' : name,
       ...(kind === 'home' ? { alternateName: ['Box 百宝箱', 'Box 工具箱', 'OpenAA 工具箱'] } : {}),

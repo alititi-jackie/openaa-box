@@ -1,3 +1,4 @@
+import { infoPages } from '../src/config/infoPages.mjs';
 import { createSeo } from '../src/config/seo.mjs';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -104,6 +105,7 @@ for (const category of categories) {
   data.zhName = zh.categories[category]?.title || data.name;
   data.zhDescription = zh.categories[category]?.description || data.description;
 }
+for (const [path, data] of Object.entries(infoPages)) routes.set(path, data);
 const shell = await readFile('dist/index.html', 'utf8');
 function renderHead(seo, noindex = false) {
   const marker = 'data-react-helmet="true"';
@@ -146,7 +148,7 @@ function renderBody(path = '', data = null) {
   const chinese = data && data.zhName !== data.name ? '<section lang="zh"><h2>'+escape(data.zhName)+'</h2><p>'+escape(data.zhDescription)+'</p></section>' : '';
   return '<main><h1>'+escape(heading)+'</h1><p>'+escape(description)+'</p>'+chinese+'<nav aria-label="Related tools"><ul>'+links.map(([key,value])=>'<li><a href="/'+escape(key)+'/">'+escape(value.name)+(value.zhName && value.zhName!==value.name?' <span lang="zh">'+escape(value.zhName)+'</span>':'')+'</a></li>').join('')+'</ul></nav><p><a href="https://tools.openaa.com/">OpenAA 生活工具库 / US life tools</a></p></main>';
 }
-const withBody = (html, path, data) => html.replace('<div id="root"></div>', '<div id="root">'+renderBody(path,data)+'</div>');
+const withBody = (html, path, data) => html.replace('<div id="root">', '<div id="root">'+renderBody(path,data));
 const homeSeo = createSeo({ description: translations.hero.description });
 await writeFile(
   'dist/index.html',
@@ -179,11 +181,11 @@ await writeFile(
   JSON.stringify({
     brand: 'OpenAA Box',
     commit: process.env.GITHUB_SHA || 'local',
-    tools: routes.size - categories.size
+    tools: [...routes.values()].filter(data => data.kind === 'tool').length
   })
 );
 console.log(
-  `Generated ${routes.size - categories.size} tool routes and ${
+  `Generated ${[...routes.values()].filter(data => data.kind === 'tool').length} tool routes and ${
     categories.size
   } category routes with OpenAA Box SEO.`
 );
