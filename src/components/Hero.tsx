@@ -172,11 +172,7 @@ export default function Hero() {
             placeholder={t('translation:hero.search.placeholder')}
             InputProps={{
               ...params.InputProps,
-              endAdornment: <SearchIcon />,
-              sx: {
-                borderRadius: '999px',
-                backgroundColor: 'background.paper'
-              }
+              endAdornment: <SearchIcon />
             }}
             onChange={(event) => handleInputChange(event, event.target.value)}
           />
