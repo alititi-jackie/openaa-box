@@ -26,6 +26,7 @@ export const lightTheme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: { borderRadius: 12 },
+        sizeMedium: { minHeight: 44 },
         contained: { color: '#ffffff', backgroundColor: 'var(--oa-brand)' }
       }
     }
@@ -48,6 +49,8 @@ export const darkTheme = createTheme({
   components: {
     MuiButton: {
       styleOverrides: {
+        root: { borderRadius: 12 },
+        sizeMedium: { minHeight: 44 },
         contained: { color: '#ffffff', backgroundColor: '#145ea8' }
       }
     }
