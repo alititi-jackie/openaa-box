@@ -16,7 +16,6 @@ import { Box, CssBaseline, Theme, ThemeProvider } from '@mui/material';
 import { CustomSnackBarProvider } from '../contexts/CustomSnackBarContext';
 import { SnackbarProvider } from 'notistack';
 import { tools } from '../tools';
-import { getBoxLayout } from '../config/boxLayout';
 import './index.css';
 import { darkTheme, lightTheme } from '../config/muiConfig';
 
@@ -48,16 +47,13 @@ const Shell = ({
   const matched = matchRoutes(buildRoutes(), location);
   const isNotFound =
     !matched || matched[matched.length - 1].route.path === '*';
-  const pathname = location.pathname.replace(/\/+$/, '') || '/';
-  const layout = getBoxLayout(pathname);
   return (
     <>
       {!isNotFound && <SiteNavProgress />}
       <Box
         className={isNotFound ? undefined : 'oa-box-shell'}
-        data-layout={isNotFound ? undefined : layout}
         sx={{
-          minHeight: '100vh',
+          minHeight: '100dvh',
           display: 'flex',
           flexDirection: 'column'
         }}
@@ -66,9 +62,13 @@ const Shell = ({
         <Suspense fallback={null}>
           <PageSeo />
         </Suspense>
-        <Suspense fallback={<Loading />}>
-          <AppRoutes />
-        </Suspense>
+        {isNotFound ? (
+          <Suspense fallback={<Loading />}><AppRoutes /></Suspense>
+        ) : (
+          <div className="oa-box-main">
+            <Suspense fallback={<Loading />}><AppRoutes /></Suspense>
+          </div>
+        )}
         {!isNotFound && <Footer />}
       </Box>
     </>

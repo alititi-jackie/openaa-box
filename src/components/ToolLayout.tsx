@@ -1,7 +1,6 @@
 import { Box, Link, Typography } from '@mui/material';
 import React, { ReactNode } from 'react';
 import ToolHeader from './ToolHeader';
-import Separator from './Separator';
 import AllTools from './allTools/AllTools';
 import { getToolsByCategory } from '@tools/index';
 import {
@@ -65,7 +64,7 @@ export default function ToolLayout({
       display={'flex'}
       flexDirection={'column'}
       alignItems={'center'}
-      sx={{ backgroundColor: 'background.default' }}
+      sx={{ minWidth: 0 }}
     >
       <Box className="oa-wrap" sx={{ minWidth: 0, pb: 3 }}>
         <ToolHeader
@@ -77,7 +76,7 @@ export default function ToolLayout({
         />
         {children}
         {relatedLink && <Box sx={{ mt: 3, p: 2, border: 1, borderColor: 'var(--oa-border)', borderRadius: 2 }}><Typography component="h2" variant="h6">{locale.resolvedLanguage === 'zh' ? 'OpenAA 生活工具库 · 相关工具' : 'Related tools from OpenAA Tools'}</Typography><Link href="https://tools.openaa.com/">{locale.resolvedLanguage === 'zh' ? '查看美国生活工具' : 'Explore US life tools'}</Link></Box>}
-        <Separator backgroundColor="#5581b5" margin="50px" />
+        <hr style={{ border: 0, borderTop: "1px solid var(--oa-border)", margin: "32px 0" }} />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {
             type: capitalizeFirstLetter(

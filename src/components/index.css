@@ -1,4 +1,4 @@
-/* Route-level shell shares OpenAA UI tokens. Only the workspace width differs. */
+/* All routes use the OpenAA UI page width; the main region fills short pages. */
 .oa-box-shell {
   box-sizing: border-box;
   width: 100%;
@@ -7,18 +7,19 @@
   min-width: 0;
   border-inline: 1px solid #1976d2;
   background: transparent;
-  --oa-content: 100%;
 }
-.oa-box-shell[data-layout="workspace"] { max-width: 1440px; }
+.oa-box-main { flex: 1 0 auto; min-width: 0; width: 100%; }
+.oa-box-shell > .oa-footer { flex-shrink: 0; }
+.oa-box-main > * { min-width: 0; max-width: 100%; }
 .oa-box-directory { box-sizing: border-box; width: 100%; min-width: 0; flex: 1 0 auto; }
 .oa-box-header { flex-shrink: 0; }
 .oa-box-header .oa-header-inner { width: 100%; }
 .oa-box-header .oa-brand { min-width: 0; }
 .oa-box-header .oa-brand-word { white-space: nowrap; }
-.oa-box-directory .oa-card { background: var(--oa-surface); }
-.oa-box-directory .oa-card:hover { border-color: var(--oa-brand); }
-.oa-box-directory .oa-card-title { overflow-wrap: anywhere; }
-.oa-box-directory .oa-card-desc { overflow-wrap: anywhere; }
+.oa-box-shell .oa-card { background: var(--oa-surface); }
+.oa-box-shell .oa-card:hover { border-color: var(--oa-brand); }
+.oa-box-shell .oa-card-title { overflow-wrap: anywhere; }
+.oa-box-shell .oa-card-desc { overflow-wrap: anywhere; }
 .oa-box-search .MuiOutlinedInput-root { border-radius: 999px; min-height: 48px; background: var(--oa-surface); }
 .oa-box-search .MuiOutlinedInput-notchedOutline { border-color: var(--oa-border); }
 .oa-box-search .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--oa-brand); }
@@ -46,7 +47,8 @@
 @media(max-width:420px) { .oa-box-card-actions { grid-template-columns:1fr; } }
 .oa-box-tool-card { display:flex; align-items:center; gap:16px; min-width:0; }
 .oa-box-tool-card > svg { flex:none; }
-.oa-box-tool-card > div { min-width:0; }
+.oa-box-tool-card > div { min-width:0; flex:1; }
+[data-oa-box-mode="dark"] .oa-content { color:var(--oa-text); }
 
 .oa-box-shell .oa-crumbs { overflow-wrap:anywhere; }
 .oa-box-shell [id="tool"], .oa-box-shell [id="examples"] { scroll-margin-top:72px; }

@@ -6,14 +6,13 @@ import {
   useTheme
 } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { filterTools, getToolsByCategory } from '../../tools';
 import Hero from 'components/Hero';
 import {
   getToolCategoryTitle
 } from '@utils/string';
-import { Icon } from '@iconify/react';
-import { categoriesColors } from 'config/uiConfig';
+import ToolCard from '../../components/allTools/ToolCard';
 import React, { useEffect } from 'react';
 import IconButton from '@mui/material/IconButton';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -100,24 +99,14 @@ export default function ToolsByCategory() {
           />
         </Box>
         <div className="oa-box-card-grid">
-          {categoryTools.map((tool, index) => (
-            <Link className="oa-card oa-box-tool-card" key={tool.path} to={'/' + tool.path}>
-                <Icon
-                  icon={tool.icon ?? 'ph:compass-tool-thin'}
-                  fontSize={'60px'}
-                  color={categoriesColors[index % categoriesColors.length]}
-                />
-                <Box>
-                  <span className="oa-card-title">
-                    {/*@ts-ignore*/}
-                    {t(tool.name)}
-                  </span>
-                  <Typography className="oa-card-desc">
-                    {/*@ts-ignore*/}
-                    {t(tool.shortDescription)}
-                  </Typography>
-                </Box>
-            </Link>
+          {categoryTools.map((tool) => (
+            <ToolCard
+              key={tool.path}
+              link={'/' + tool.path}
+              icon={tool.icon ?? 'ph:compass-tool-thin'}
+              title={t(tool.name)}
+              description={t(tool.shortDescription)}
+            />
           ))}
         </div>
       </Box>
