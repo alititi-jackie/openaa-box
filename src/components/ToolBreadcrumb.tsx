@@ -1,36 +1,18 @@
-import React from 'react';
-import { Breadcrumbs, Typography, useTheme } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 interface BreadcrumbItem {
   title: string;
-  link?: string; // link is optional for the last item
+  link?: string;
 }
 
-interface BreadcrumbComponentProps {
-  items: BreadcrumbItem[];
-}
-
-const ToolBreadcrumb: React.FC<BreadcrumbComponentProps> = ({ items }) => {
-  const theme = useTheme();
+export default function ToolBreadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <Breadcrumbs>
-      {items.map((item, index) => {
-        if (index === items.length - 1 || !item.link) {
-          return (
-            <Typography color="textPrimary" key={index}>
-              {item.title}
-            </Typography>
-          );
-        }
-        return (
-          <Link color={theme.palette.primary.main} to={item.link} key={index}>
-            {item.title}
-          </Link>
-        );
-      })}
-    </Breadcrumbs>
+    <nav className="oa-crumbs" aria-label="Breadcrumb">
+      {items.map((item, index) =>
+        index === items.length - 1 || !item.link
+          ? <span key={index} aria-current={index === items.length - 1 ? 'page' : undefined}>{item.title}</span>
+          : <Link key={index} to={item.link}>{item.title}</Link>
+      )}
+    </nav>
   );
-};
-
-export default ToolBreadcrumb;
+}
