@@ -16,6 +16,7 @@ import { Box, CssBaseline, Theme, ThemeProvider } from '@mui/material';
 import { CustomSnackBarProvider } from '../contexts/CustomSnackBarContext';
 import { SnackbarProvider } from 'notistack';
 import { tools } from '../tools';
+import { getBoxLayout } from '../config/boxLayout';
 import './index.css';
 import { darkTheme, lightTheme } from '../config/muiConfig';
 
@@ -47,10 +48,14 @@ const Shell = ({
   const matched = matchRoutes(buildRoutes(), location);
   const isNotFound =
     !matched || matched[matched.length - 1].route.path === '*';
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
+  const layout = getBoxLayout(pathname);
   return (
     <>
       {!isNotFound && <SiteNavProgress />}
       <Box
+        className={isNotFound ? undefined : 'oa-box-shell'}
+        data-layout={isNotFound ? undefined : layout}
         sx={{
           minHeight: '100vh',
           display: 'flex',
@@ -64,7 +69,7 @@ const Shell = ({
         <Suspense fallback={<Loading />}>
           <AppRoutes />
         </Suspense>
-        {!isNotFound && <Footer />}
+        {!isNotFound && <Footer showAbout={pathname === '/'} />}
       </Box>
     </>
   );
