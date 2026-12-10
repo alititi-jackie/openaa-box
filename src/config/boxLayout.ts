@@ -8,6 +8,6 @@ const wideCategories = new Set([
 ]);
 
 export function getBoxLayout(path: string): BoxLayout {
-  const [category] = path.split('/').filter(Boolean);
+  const [category] = path.toLowerCase().split('/').filter(Boolean);
   return wideCategories.has(category) ? 'workspace' : 'standard';
 }
