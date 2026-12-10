@@ -76,6 +76,10 @@ function App() {
   );
   const [theme, setTheme] = useState<Theme>(() => getTheme(mode));
   useEffect(() => setTheme(getTheme(mode)), [mode]);
+  useEffect(() => {
+    document.documentElement.dataset.oaBoxMode = theme.palette.mode;
+    return () => { delete document.documentElement.dataset.oaBoxMode; };
+  }, [theme]);
 
   // Make sure to update the theme when the mode changes
   useEffect(() => {
@@ -83,14 +87,14 @@ function App() {
       '(prefers-color-scheme: dark)'
     );
     const handleThemeChange = (e: MediaQueryListEvent) => {
-      setTheme(e.matches ? darkTheme : lightTheme);
+      if (mode === 'system') setTheme(e.matches ? darkTheme : lightTheme);
     };
     systemDarkModeQuery.addEventListener('change', handleThemeChange);
 
     return () => {
       systemDarkModeQuery.removeEventListener('change', handleThemeChange);
     };
-  }, []);
+  }, [mode]);
 
   return (
     <I18nextProvider i18n={i18n}>
