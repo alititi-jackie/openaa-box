@@ -53,3 +53,6 @@
 .oa-box-tool-card { display:flex; align-items:center; gap:16px; min-width:0; }
 .oa-box-tool-card > svg { flex:none; }
 .oa-box-tool-card > div { min-width:0; }
+
+.oa-box-shell .oa-crumbs { overflow-wrap:anywhere; }
+.oa-box-shell [id="tool"], .oa-box-shell [id="examples"] { scroll-margin-top:72px; }
