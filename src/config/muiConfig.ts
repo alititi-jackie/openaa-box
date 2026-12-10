@@ -2,8 +2,10 @@ import { createTheme, ThemeOptions } from '@mui/material';
 
 const sharedThemeOptions: ThemeOptions = {
   typography: {
+    fontFamily: 'var(--oa-font)',
     button: {
-      textTransform: 'none'
+      textTransform: 'none',
+      fontWeight: 800
     }
   },
   zIndex: { snackbar: 100000 }
@@ -11,8 +13,10 @@ const sharedThemeOptions: ThemeOptions = {
 export const lightTheme = createTheme({
   ...sharedThemeOptions,
   palette: {
+    primary: { main: '#1a73e8' },
+    divider: '#d5dce6',
     background: {
-      default: '#F5F5FA',
+      default: '#fdfefe',
       hover: '#FAFAFD',
       lightSecondary: '#EBF5FF',
       darkSecondary: '#5581b5'
@@ -21,7 +25,8 @@ export const lightTheme = createTheme({
   components: {
     MuiButton: {
       styleOverrides: {
-        contained: { color: '#ffffff', backgroundColor: '#1976d2' }
+        root: { borderRadius: 12 },
+        contained: { color: '#ffffff', backgroundColor: 'var(--oa-brand)' }
       }
     }
   }
