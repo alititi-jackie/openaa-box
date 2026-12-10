@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box } from '@mui/material';
 import { UserType } from '@tools/defineTool';
 import { useTranslation } from 'react-i18next';
