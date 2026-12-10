@@ -1,11 +1,11 @@
-a {
-  color: #1c76ce;
-}
-
-a:hover {
-  color: #030362;
-}
-
-* {
-  font-family: Quicksand,sans-serif!important;
-}
+/* Directory pages use the shared width; tools retain their own workspace. */
+.oa-box-directory { box-sizing:border-box; width:100%; max-width:var(--oa-page); margin-inline:auto; flex:1 0 auto; }
+.oa-box-directory .oa-card { background:var(--oa-surface); }
+.oa-box-directory .oa-card:hover { border-color:var(--oa-brand); }
+.oa-box-search .MuiOutlinedInput-root { border-radius:999px; min-height:48px; }
+.oa-box-search .MuiOutlinedInput-notchedOutline { border-color:var(--oa-border); }
+[data-oa-box-mode="dark"] { --oa-surface:#181a1b; --oa-header-bg:#181a1b; --oa-footer-bg:#181a1b; --oa-text:#fff; --oa-muted:#b7c0cc; --oa-border:#39485e; --oa-icon-color:#fff; }
+[data-oa-box-mode="dark"] .oa-footer-row a { color:var(--oa-text); }
+[data-oa-box-mode="dark"] .oa-chips button:not([aria-current="true"]) { background:var(--oa-surface); color:var(--oa-muted); }
+[data-oa-box-mode="dark"] .oa-icon:hover { background:#30363d; }
+[data-oa-box-mode="dark"] .oa-icon img { filter:invert(1); }
