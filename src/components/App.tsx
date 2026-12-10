@@ -27,7 +27,10 @@ export type Mode = 'dark' | 'light' | 'system';
 
 const appRoutes: RouteObject[] = [
   ...routesConfig,
-  ...tools.map(tool => ({ path: tool.path, element: tool.component() }))
+  ...tools.map(tool => {
+    const ToolComponent = tool.component;
+    return { path: tool.path, element: <ToolComponent /> };
+  })
 ];
 
 const AppRoutes = () => useRoutes(appRoutes);
