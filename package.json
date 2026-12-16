@@ -22,7 +22,7 @@
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "i18n:pull": "locize download --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales",
     "i18n:sync": "locize sync --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales --update-values true --reference-language-only false -compare-modification-time true",
-    "postbuild": "node scripts/build-pages.mjs && node scripts/verify-seo.mjs",
+    "postbuild": "node scripts/build-pages.mjs && node scripts/verify-seo.mjs && node scripts/prepare-family.mjs dist https://box.openaa.com",
     "prebuild": "node scripts/sync-openaa-ui.mjs"
   },
   "dependencies": {
@@ -132,7 +132,8 @@
     "typescript": "^5.4.5",
     "vite": "^5.2.11",
     "vite-tsconfig-paths": "^4.3.2",
-    "vitest": "^1.6.0"
+    "vitest": "^1.6.0",
+    "parse5": "7.3.0"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json}": "prettier --write"
