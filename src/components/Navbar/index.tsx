@@ -82,7 +82,7 @@ export default function Navbar({ mode, onChangeMode }: { mode: Mode; onChangeMod
                 key={href}
                 component="a"
                 href={href}
-                target={id==="box"?undefined:"_blank"}
+                
                 aria-current={id==="box"?"page":undefined}
                 rel="noopener noreferrer"
                 onClick={() => setSitesAnchor(null)}

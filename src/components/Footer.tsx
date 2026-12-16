@@ -23,20 +23,20 @@ export default function Footer() {
   }, []);
   return (
     <footer className="oa-footer">
-      <div className="oa-footer-row">
+      <nav className="oa-footer-row" aria-label="页脚导航">
         <Link to="/about/">{zh ? '关于本站' : 'About'}</Link>
         <Link to="/privacy/">{zh ? '隐私政策' : 'Privacy policy'}</Link>
-        <a href="https://go.openaa.com/feedback/?site=other" target="_blank" rel="noopener noreferrer">{zh ? '联系与反馈' : 'Contact & feedback'}</a>
+        <a href="https://go.openaa.com/feedback/?site=box">{zh ? '联系与反馈' : 'Contact & feedback'}</a>
         <button type="button" data-install hidden={installed}>{zh ? '添加到桌面' : 'Add to home screen'}</button>
-      </div>
-      <div className="oa-footer-row">
+      </nav>
+      <nav className="oa-footer-row" aria-label="OpenAA 家族站点">
         {sites.map(({ id, label, url }) => (
-          <a key={id} href={url} target={id === 'box' ? undefined : '_blank'}
-            aria-current={id === 'box' ? 'page' : undefined} rel="noopener noreferrer">
+          <a key={id} href={url}
+            aria-current={id === 'box' ? 'page' : undefined}>
             {label}
           </a>
         ))}
-      </div>
+      </nav>
       <p className="oa-footer-copy">© {new Date().getFullYear()} OpenAA · {zh ? 'Box百宝箱 · 免费在线工具箱与实用工具库' : 'Box · Free online tools'}</p>
     </footer>
   );
