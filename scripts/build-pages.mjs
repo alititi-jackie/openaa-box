@@ -107,6 +107,13 @@ for (const category of categories) {
 }
 for (const [path, data] of Object.entries(infoPages)) routes.set(path, data);
 const shell = await readFile('dist/index.html', 'utf8');
+const about = JSON.parse(await readFile('src/config/openaa-about.json', 'utf8'));
+const family = JSON.parse(await readFile('src/config/openaa-sites.json', 'utf8'));
+function aboutSection(lang) {
+  const a = about[lang];
+  const main = family.find(site => site.id === 'main');
+  return '<section class="oa-about-openaa" lang="'+lang+'"><h2>'+escape(a.heading)+'</h2><p><strong>'+escape(a.tagline)+'</strong></p><p><a href="'+escape(main.url)+'">'+escape(a.mainLabel)+'</a> '+escape(a.intro)+'</p>'+a.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'<h2>'+escape(a.sitesHeading)+'</h2><ul>'+family.map(site=>'<li><a href="'+escape(site.url)+'">'+escape(lang==='zh'?site.label:site.labelEn)+'</a> — '+escape(lang==='zh'?site.description:site.descriptionEn)+'</li>').join('')+'</ul></section>';
+}
 function renderHead(seo, noindex = false) {
   const marker = 'data-react-helmet="true"';
   const meta = (key, value, property = false) =>
@@ -143,6 +150,7 @@ function renderBody(path = '', data = null) {
   const links = [...routes.entries()].filter(([key, value]) =>
     !data ? value.kind === 'category' : data.kind === 'category' ? value.category?.path === path : value.kind === 'tool' && value.category?.path === data.category?.path && key !== path
   );
+  if (path === 'about') return '<main><h1>'+escape(data.zhName)+' / '+escape(data.name)+'</h1><p>'+escape(data.zhDescription)+'</p><p lang="en">'+escape(data.description)+'</p>'+aboutSection('zh')+aboutSection('en')+'<p><a href="https://go.openaa.com/feedback/?site=box">联系与反馈 / Contact &amp; feedback</a></p></main>';
   const heading = data ? data.name : 'OpenAA Box 百宝箱';
   const description = data ? data.description : '免费在线工具箱与实用工具库，提供图片、PDF、音视频、文本、格式转换和计算工具。';
   const chinese = data && data.zhName !== data.name ? '<section lang="zh"><h2>'+escape(data.zhName)+'</h2><p>'+escape(data.zhDescription)+'</p></section>' : '';
