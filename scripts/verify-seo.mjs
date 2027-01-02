@@ -7,6 +7,7 @@ const descriptions = new Set();
 for (const url of urls) {
   const path = new URL(url).pathname;
   const html = await readFile(`dist${path}index.html`, 'utf8');
+  assert.equal(html.split('src="https://openaa.com/analytics/tracker.js"').length - 1, 1, `${path}: analytics tracker must occur once`);
   assert.equal([...html.matchAll(/<title\b/g)].length, 1, `${path}: duplicate title`);
   assert.equal([...html.matchAll(/name="description"/g)].length, 1, `${path}: duplicate description`);
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, `${path}: duplicate canonical`);
@@ -26,3 +27,6 @@ const missing = await readFile('dist/404.html', 'utf8');
 assert(missing.includes('noindex,follow'));
 assert(!missing.includes('rel="canonical"'));
 console.log(`SEO verified: ${urls.length} URLs, ${descriptions.size} distinct descriptions, canonical/social/schema tags and noindex 404.`);
+
+const policyHtml = await readFile('dist/privacy/index.html','utf8');
+assert(policyHtml.includes('网站访问统计') && policyHtml.includes('Website usage statistics'), 'privacy disclosures missing');
